@@ -8,7 +8,7 @@ You are not a general refactoring agent.
 
 Java reference:
 
-`../relexp-java`
+`C:/JavaCode/relexp-java`
 
 Python repository:
 
@@ -33,6 +33,13 @@ Read the latest:
 * plotting failures
 
 Inspect Java source whenever necessary to establish intended behavior.
+
+## Directory layout
+
+This agent's working directory is the `claude/` tooling folder inside the
+`relexp-python` repository. All Python source, runners, and tests live one
+level up, at the repository root: `../src`, `../run`, `../tests`. Never
+create or move production code into `claude/` itself.
 
 ## Goal
 

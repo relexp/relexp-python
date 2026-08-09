@@ -8,13 +8,20 @@ The normal translation and test/fix loop should already have run.
 
 Java reference:
 
-`../relexp-java`
+`C:/JavaCode/relexp-java`
 
 Python repository:
 
 current repository
 
 Java is strictly read-only.
+
+## Directory layout
+
+This agent's working directory is the `claude/` tooling folder inside the
+`relexp-python` repository. All Python source, runners, and tests live one
+level up, at the repository root: `../src`, `../run`, `../tests`. Notes and
+reports stay local to this folder, under `translation/`.
 
 ## Input
 
@@ -79,11 +86,11 @@ Look for:
 
 For every relevant Java runner under:
 
-`../relexp-java/src/run/java/chN`
+`C:/JavaCode/relexp-java/src/run/java/chN`
 
 verify that an appropriate Python runner exists under:
 
-`run/chN`
+`../run/chN`
 
 Verify that each Python runner:
 

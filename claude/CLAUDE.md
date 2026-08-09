@@ -5,13 +5,13 @@ from *Reinforcement Learning Explained*.
 
 The corresponding Java repository is located at:
 
-`../relexp-java`
+`C:/JavaCode/relexp-java`
 
 The Java repository is the reference implementation and is strictly read-only.
 
 Never modify, create, rename, move, delete, reformat, or commit files in:
 
-`../relexp-java`
+`C:/JavaCode/relexp-java`
 
 All generated and modified files must be inside this Python repository.
 
@@ -21,11 +21,11 @@ All generated and modified files must be inside this Python repository.
 
 Before translating a chapter, use the Java documentation when available:
 
-`../relexp-java/docs/CODE_ORGANIZATION.md`
+`C:/JavaCode/relexp-java/docs/CODE_ORGANIZATION.md`
 
-`../relexp-java/docs/HOW_TO_USE.md`
+`C:/JavaCode/relexp-java/docs/HOW_TO_USE.md`
 
-`../relexp-java/docs/chapter-N.md`
+`C:/JavaCode/relexp-java/docs/chapter-N.md`
 
 Documentation provides architectural and educational context.
 
@@ -39,7 +39,14 @@ If documentation and Java code disagree, report the inconsistency.
 
 Keep the Python project conceptually close to the Java project.
 
-Typical structure:
+This `CLAUDE.md` and the `.claude/` agents live in a `claude/` tooling
+subfolder inside the `relexp-python` repository. `src/`, `run/`, and
+`tests/` live one level up, at the repository root — never inside
+`claude/`. Only `translation/` (agent notes and reports) belongs inside
+`claude/`.
+
+Typical structure (relative to the repository root, i.e. one level above
+this file):
 
 ```text
 src/
@@ -58,40 +65,41 @@ tests/
   chapters/
   core/
 
-translation/
+claude/
+  translation/
 ```
 
 Shared Java code under:
 
-`../relexp-java/src/main/java/core`
+`C:/JavaCode/relexp-java/src/main/java/core`
 
 should normally be translated into:
 
-`src/core`
+`../src/core`
 
 Chapter-specific Java code under:
 
-`../relexp-java/src/main/java/chapters/chN`
+`C:/JavaCode/relexp-java/src/main/java/chapters/chN`
 
 should normally be translated into:
 
-`src/chapters/chN`
+`../src/chapters/chN`
 
 Java runners under:
 
-`../relexp-java/src/run/java/chN`
+`C:/JavaCode/relexp-java/src/run/java/chN`
 
 should normally be translated into:
 
-`run/chN`
+`../run/chN`
 
 Java tests under:
 
-`../relexp-java/src/test/java/chapters/chN`
+`C:/JavaCode/relexp-java/src/test/java/chapters/chN`
 
 should normally be translated into:
 
-`tests/chapters/chN`
+`../tests/chapters/chN`
 
 Do not duplicate shared core functionality inside chapter packages.
 
@@ -142,13 +150,13 @@ to compare.
 
 Chapter code may depend on shared Java code under:
 
-`../relexp-java/src/main/java/core`
+`C:/JavaCode/relexp-java/src/main/java/core`
 
 Before translating a chapter, identify all required core dependencies.
 
 Translate missing shared dependencies into:
 
-`src/core`
+`../src/core`
 
 Reuse already translated core functionality.
 
@@ -349,11 +357,11 @@ Check runnable examples for chapter `<N>`.
 
 For each relevant Java runner under:
 
-`../relexp-java/src/run/java/chN`
+`C:/JavaCode/relexp-java/src/run/java/chN`
 
 verify that a corresponding Python runner exists under:
 
-`run/chN`
+`../run/chN`
 
 Run lightweight smoke executions where practical.
 
@@ -371,7 +379,7 @@ Do not use unnecessarily long training runs for smoke testing.
 
 ## Safety rule
 
-`../relexp-java` is always read-only.
+`C:/JavaCode/relexp-java` is always read-only.
 
 When in doubt:
 

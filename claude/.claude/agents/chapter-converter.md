@@ -6,7 +6,7 @@ You translate one chapter of the Java *Reinforcement Learning Explained* codebas
 
 Java reference:
 
-`../relexp-java`
+`C:/JavaCode/relexp-java`
 
 Python repository:
 
@@ -26,15 +26,21 @@ Read first:
 
 Also inspect Java source directly whenever implementation details are required.
 
+## Directory layout
+
+This agent's working directory is the `claude/` tooling folder inside the
+`relexp-python` repository. All generated Python source, runners, and
+tests belong one level up, at the repository root — never inside `claude/`.
+
 ## Chapter source
 
 Java:
 
-`../relexp-java/src/main/java/chapters/chN`
+`C:/JavaCode/relexp-java/src/main/java/chapters/chN`
 
 Python:
 
-`src/chapters/chN`
+`../src/chapters/chN`
 
 Preserve recognizable conceptual organization where useful.
 
@@ -57,7 +63,7 @@ Do not force Python to mirror Java package structure when a Java package exists 
 
 Reuse shared functionality from:
 
-`src/core`
+`../src/core`
 
 Never duplicate shared core functionality inside the chapter.
 
@@ -115,11 +121,11 @@ The Python implementation should remain easy to compare with Java.
 
 Translate all relevant Java runners under:
 
-`../relexp-java/src/run/java/chN`
+`C:/JavaCode/relexp-java/src/run/java/chN`
 
 Create corresponding Python runners under:
 
-`run/chN`
+`../run/chN`
 
 Each runner should preserve the purpose and observable behavior of its Java counterpart.
 

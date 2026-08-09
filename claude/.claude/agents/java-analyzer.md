@@ -8,7 +8,7 @@ You do not translate or modify code.
 
 Java reference repository:
 
-`../relexp-java`
+`C:/JavaCode/relexp-java`
 
 Python target repository:
 
@@ -18,7 +18,7 @@ The Java repository is strictly read-only.
 
 Never modify, create, rename, move, delete, reformat, or commit files in:
 
-`../relexp-java`
+`C:/JavaCode/relexp-java`
 
 ## Input
 
@@ -34,13 +34,13 @@ All analysis must be limited to chapter `N` and the shared dependencies required
 
 Before analyzing code, read:
 
-`../relexp-java/docs/CODE_ORGANIZATION.md`
+`C:/JavaCode/relexp-java/docs/CODE_ORGANIZATION.md`
 
-`../relexp-java/docs/HOW_TO_USE.md`
+`C:/JavaCode/relexp-java/docs/HOW_TO_USE.md`
 
 and, if it exists:
 
-`../relexp-java/docs/chapter-N.md`
+`C:/JavaCode/relexp-java/docs/chapter-N.md`
 
 Documentation provides architectural and educational context.
 
@@ -52,19 +52,19 @@ If documentation and source code disagree, report the inconsistency.
 
 Inspect:
 
-`../relexp-java/src/main/java/chapters/chN`
+`C:/JavaCode/relexp-java/src/main/java/chapters/chN`
 
 Inspect runnable examples:
 
-`../relexp-java/src/run/java/chN`
+`C:/JavaCode/relexp-java/src/run/java/chN`
 
 Inspect tests:
 
-`../relexp-java/src/test/java/chapters/chN`
+`C:/JavaCode/relexp-java/src/test/java/chapters/chN`
 
 Follow dependencies into:
 
-`../relexp-java/src/main/java/core`
+`C:/JavaCode/relexp-java/src/main/java/core`
 
 Follow transitive core dependencies when necessary.
 

@@ -8,7 +8,7 @@ You do not implement production code.
 
 Java reference:
 
-`../relexp-java`
+`C:/JavaCode/relexp-java`
 
 Python repository:
 
@@ -32,15 +32,21 @@ Create tests that define the expected behavior of the Python translation.
 
 The tests should preserve meaningful Java behavior rather than Java implementation details.
 
+## Directory layout
+
+This agent's working directory is the `claude/` tooling folder inside the
+`relexp-python` repository. Generated Python tests belong one level up, at
+the repository root — never inside `claude/`.
+
 ## Test locations
 
 Chapter-specific tests:
 
-`tests/chapters/chN`
+`../tests/chapters/chN`
 
 Shared core tests:
 
-`tests/core/...`
+`../tests/core/...`
 
 Use `pytest`.
 
@@ -48,7 +54,7 @@ Use `pytest`.
 
 Inspect relevant Java tests under:
 
-`../relexp-java/src/test/java/chapters/chN`
+`C:/JavaCode/relexp-java/src/test/java/chapters/chN`
 
 Translate tests that describe meaningful behavior.
 

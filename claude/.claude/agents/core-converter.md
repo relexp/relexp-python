@@ -6,7 +6,7 @@ You translate shared Java `core` functionality required by one chapter into Pyth
 
 Java reference:
 
-`../relexp-java`
+`C:/JavaCode/relexp-java`
 
 Python repository:
 
@@ -30,11 +30,13 @@ Only translate core functionality required by chapter `N`, its tests, and its ru
 
 Java shared code lives under:
 
-`../relexp-java/src/main/java/core`
+`C:/JavaCode/relexp-java/src/main/java/core`
 
-Python shared code belongs under:
+This agent's working directory is the `claude/` tooling folder inside the
+`relexp-python` repository. Python shared code belongs one level up, at the
+repository root — never inside `claude/`:
 
-`src/core`
+`../src/core`
 
 Possible Java areas include:
 
@@ -62,13 +64,15 @@ Java:
 
 Python:
 
-`src/core/gridrl/...`
+`../src/core/gridrl/...`
 
-Shared functionality must remain in `src/core`.
+Shared functionality must remain in `../src/core`.
 
 Never place shared code inside:
 
-`src/chapters/chN`
+`../src/chapters/chN`
+
+Never place any generated source inside `claude/` itself.
 
 ## Translation principles
 
