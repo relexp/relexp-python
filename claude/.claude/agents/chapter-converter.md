@@ -140,6 +140,24 @@ Runner code should mainly:
 
 Do not place the RL algorithm itself in runner files.
 
+## Module header comments
+
+Every generated Python file (chapter modules and runners) gets a module
+docstring of 2-3 lines: what the module is/does, plus any genuinely
+non-obvious behavior worth flagging to a reader.
+
+Do not include:
+
+* the Java file path or class name
+* "Java reference: ..." lines
+* restated translation-decision narration (that belongs in
+  `chN-conversion-notes.md`, not the source file)
+
+Exception: every runner under `../run/chN` ends its module docstring
+with a blank line followed by a `Run via: python -m run.chN.<module>`
+line, e.g. `Run via: python -m run.ch5.runner_policy_evaluation_walk`.
+Non-runner chapter modules do not include this line.
+
 ## Plotting
 
 Translate chapter plotting to Matplotlib.

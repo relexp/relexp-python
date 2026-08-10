@@ -136,6 +136,20 @@ Pay special attention to:
 * action selection
 * exploration logic
 
+## Module header comments
+
+Every generated Python file gets a module docstring of 2-3 lines: what
+the module is/does, plus any genuinely non-obvious behavior worth
+flagging to a reader.
+
+Do not include:
+
+* the Java file path or class name
+* "Java reference: ..." lines
+* restated translation-decision narration (that belongs in
+  `chN-conversion-notes.md`, not the source file)
+* `python -m ...` invocation examples
+
 ## Plotting core
 
 Translate plotting infrastructure to idiomatic Python.
