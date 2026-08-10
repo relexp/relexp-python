@@ -1,19 +1,6 @@
 """Parameters for a one-step TD trainer in the grid-world domain.
 
-Java reference: core.gridrl.TrainerGridParameters
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\TrainerGridParameters.java)
-
-    newDefault() = new TrainerGridParameters(
-        "TBD", 100, 5000, 5, Pair.create(0.9, 0.1), Pair.create(0.1, 0.01), 1.0)
-
-Java's two ``Pair<Double, Double>`` fields (learning-rate and
-prob-random-action start/end) are translated as plain ``tuple[float,
-float]`` (ch4-analysis.md section 4/9). Java's ``@With`` wither pattern
-(used extensively by every chapter-4 factory, e.g.
-``produceFewEpisodes().withNEpisodes(1000)``) is the idiomatic
-``dataclasses.replace(...)`` in Python -- no bespoke wither methods are
-added on the dataclass itself (CLAUDE.md: "avoid unnecessary Java-style
-boilerplate").
+Use ``dataclasses.replace`` to derive a modified copy of an instance.
 """
 from __future__ import annotations
 

@@ -1,20 +1,7 @@
-"""Common post-training plotting step shared by all three non-animated ch4 runners.
+"""Common post-training plotting step shared by the ch4 runners.
 
-Java reference: chapters.ch4.plotting.GridPlotShowAndSave
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\plotting\\GridPlotShowAndSave.java)
-
-    showAndSavePlots(dependencies, recorder, fileName, nofDigits, picPath, plotCfg):
-        agentPlotter.saveAndPlotPolicy(fileName+"_policy")
-        agentPlotter.saveAndPlotStateValues(fileName+"_values")
-        progressPlotter.plotAndSave([RETURN, TD_ERROR])
-
-Translated as a small function returning the produced ``Axes`` (policy
-heat map, value heat map, RETURN curve, TD-error curve -- 4 per trained
-variant) rather than saving PNGs to disk (no ``ChartSaver``/``PathAndFile``
-equivalent exists or is warranted in Python; CLAUDE.md: translate what the
-plot represents, not the Java plotting/saving API). Titles mirror Java's
-file-name suffixes for the same "which variant is this" educational
-value.
+Produces policy and state-value heat maps plus RETURN and TD-error
+progress curves for a trained variant.
 """
 from __future__ import annotations
 

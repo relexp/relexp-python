@@ -1,24 +1,8 @@
 """Text-annotated heat map of a fitted ``StateValueMemoryGrid``.
 
-Java reference: chapters.ch3.plotting.StateValueMemoryPlotter
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch3\\plotting\\StateValueMemoryPlotter.java)
-
-Java builds an XChart ``HeatMapChart`` via the shared
-``StringTextChartFactory``/``ChartSaver`` infrastructure, none of which
-exists in Python (see ch3-conversion-notes.md's core-converter section:
-deliberately not translated as a shared ``src/core`` plotting layer).
-Translated here as a small, chapter-local Matplotlib function using
-``imshow`` for the cell coloring plus one ``ax.text`` annotation per
-cell, following the ch2 plotting precedent (functions/classes returning
-``Axes``, no shared "chart creator" abstraction).
-
-Data: an ``nRows x nCols`` grid of *strings* (row index = y, column index
-= x, matching Java's ``valueData[y][x]``) -- ``"."`` for wall or terminal
-cells, otherwise the fitted state value rounded to 2 decimal digits. This
-is a TEXT-annotated heat map, not a bare numeric colormap: every
-non-wall/non-terminal cell shows its rounded ``V(s)`` as text, letting the
-reader visually trace the path from the split point toward the two
-differently-valued goal branches.
+Every non-wall/non-terminal cell shows its rounded state value as text
+(``"."`` for wall/terminal cells), letting the reader trace the path from
+the split point toward the two differently-valued goal branches.
 """
 from __future__ import annotations
 

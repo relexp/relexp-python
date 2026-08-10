@@ -1,20 +1,7 @@
 """Tabular dict-backed (state, action) -> value memory for a grid agent.
 
-Java reference: core.gridrl.StateActionMemoryGrid
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\StateActionMemoryGrid.java)
-
-    read(sa)   -> mapValue.getOrDefault(sa, agentParameters.defaultValueStateAction())
-    fit(sa, valueTar, learningRate):
-        tdMax = agentParameters.tdMax(); require tdMax > 0
-        valOld = read(sa)
-        err = clip(valueTar - valOld, -tdMax, tdMax)   # clipped BEFORE the lr update
-        write(sa, valOld + learningRate * err)
-        return err
-
-TD-error clipping happens here, inside ``fit`` -- not in the agent or the
-trainer (ch4-analysis.md section 6). ``td_max`` is per-``AgentGridParameters``;
-most scenarios use "no clipping" (``float('inf')``) except Cliff's
-``sutton()`` variant (``td_max=10``).
+``fit`` clips the TD error to ``[-td_max, td_max]`` before applying the
+learning-rate update.
 """
 from __future__ import annotations
 

@@ -1,13 +1,7 @@
 """Factory for the book-scale Blocked Road Lane grid layout.
 
-Java reference: chapters.ch4.implem.blocked_road_lane.factory.FactoryEnvironmentParametersRoad
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\blocked_road_lane\\factory\\
- FactoryEnvironmentParametersRoad.java)
-
-4x2 grid (x in [0,3], y in [0,1]); actions {N, E, S} only (no W -- the car
-never reverses); terminal (goal) at (3,0); fail (blocked lane) at (3,1).
-``produce_road_random_reward()`` swaps in a stochastic (``std=30``) fail
-reward -- the "version with a stochastic fail reward" from the book.
+4x2 grid with actions {N, E, S} (no reverse); terminal at (3,0), fail
+at (3,1). A stochastic-fail-reward variant is also provided.
 """
 from __future__ import annotations
 

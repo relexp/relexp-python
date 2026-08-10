@@ -1,15 +1,7 @@
 """Parameters for an agent in a grid environment.
 
-Java reference: core.gridrl.AgentGridParameters
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\AgentGridParameters.java)
-
-Java is a ``@Builder @With record(environmentName, defaultValueStateAction,
-discountFactor, tdMax)``. Translated as a frozen dataclass with the same
-four fields (ch4-analysis.md section 4/9). ``td_max`` is the TD-error
-clipping threshold applied by ``StateActionMemoryGrid.fit``; Java's
-"no clipping if large" sentinel (``Double.MAX_VALUE``) is translated as
-Python's ``float("inf")`` -- functionally equivalent, since ``abs(x) <
-inf`` is always true.
+``td_max`` is the TD-error clipping threshold used by
+``StateActionMemoryGrid.fit``; ``float("inf")`` disables clipping.
 """
 from __future__ import annotations
 

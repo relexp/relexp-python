@@ -1,13 +1,8 @@
 """Query informer for the chapter-3 "splitting path" grid.
 
-Java reference: chapters.ch3.implem.splitting_path_problem.InformerSplitting
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch3\\implem\\splitting_path_problem\\InformerSplitting.java)
-
-Implements ``core.gridrl.InformerGridParamsI`` (which supplies
-``is_terminal``/``validate_state_and_action``/``validate_terminal_state``
-as concrete default methods), plus two chapter-3-specific extras
-(``is_at_split``, ``get_all_states``) used by the policies and the random
-start-state supplier.
+Implements the shared terminal/validation checks plus two
+splitting-specific extras (``is_at_split``, ``get_all_states``) used by
+the policies and the random start-state supplier.
 """
 from __future__ import annotations
 

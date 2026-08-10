@@ -1,18 +1,6 @@
 """Trains four Q-Learning variants on the Blocked Road Lane scenario and plots all.
 
-Java reference: run.ch4.RunnerTrainerRoad
-(C:\\JavaCode\\relexp-java\\src\\run\\java\\ch4\\RunnerTrainerRoad.java)
-
-Book-scale: ``RoadRunnerFactory.produceDependencies()`` (high-learning-
-rate, low-learning-rate, high-learning-rate+discount-0.9, and a
-stochastic-fail-reward variant -- 5000 episodes each, via
-``TrainerGridParameters.new_default()``). See
-``road_runner_factory.py``'s module docstring for a documented Java
-quirk this translation preserves exactly: the "low learning" variant's
-actual training-time learning-rate/prob-random schedule is inherited,
-unrecomputed, from the high-learning base dependencies.
-
-python -m run.ch4.runner_trainer_road
+Run via: python -m run.ch4.runner_trainer_road
 """
 from __future__ import annotations
 

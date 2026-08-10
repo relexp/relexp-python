@@ -1,39 +1,9 @@
 """Assembles the Blocked Road Lane runner's dependencies (4 trained variants).
 
-Java reference: chapters.ch4.implem.blocked_road_lane.factory.RoadRunnerFactory
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\blocked_road_lane\\factory\\
- RoadRunnerFactory.java)
-
-All four variants derive from one ``base_dep`` (high-learning-rate,
-discount 1.0, fixed fail reward) via ``dataclasses.replace`` -- Python's
-idiomatic equivalent of Java's ``@With`` wither
-(``baseDep.withX(...)``). This is a literal, field-by-field shallow copy,
-matching Java's Lombok-generated wither EXACTLY, including a subtle,
-verified-against-Java-source quirk worth flagging:
-
-``ql_low_learning = dataclasses.replace(base_dep, trainer_parameters=...)``
-only swaps the ``trainer_parameters`` FIELD -- it does NOT recompute
-``lr_and_prob_rand_decay`` (built once, from ``base_dep``'s HIGH-learning
-trainer parameters, inside the original ``TrainerGridDependencies.of(...)``
-call). Java's ``TrainerGridDependencies`` record behaves identically
-(``@With`` is a shallow, field-only replace with no recomputation logic).
-The practical effect: the "low learning" variant's `.trainer_parameters`
-attribute correctly reports the low-learning-rate config (used by
-``get_nof_episodes()``/``is_correct_environment_names_for_parameters()``),
-but the ACTUAL learning-rate/prob-random values consumed during training
-(via ``choose_action``/``update_agent_memory_from_experience``) still come
-from the shared, unrecomputed HIGH-learning decay schedule inherited from
-``base_dep``. This looks like a bug, but it is Java's real, verified
-behavior -- preserved here exactly rather than "fixed" by rebuilding a
-fresh ``TrainerGridDependencies.of(...)`` for the low-learning variant
-(which would silently diverge from what the Java book code actually
-trains). See the chapter-4 conversion notes for the full discussion.
-
-``qlHighLearningDiscD9``/``qlStochasticFailReward`` are unaffected by this
-quirk -- they only swap ``agent``/``environment`` respectively, and the
-agent's own ``discount_factor``/the environment's own reward sampling are
-read directly (not through the shared decay schedule), so those two
-variants behave exactly as their names suggest.
+All four derive from one base dependency via ``dataclasses.replace``. Note:
+the "low learning" variant only swaps its ``trainer_parameters`` field, so
+the actual learning-rate/prob-random schedule used during training still
+comes from the shared, unrecomputed high-learning decay schedule.
 """
 from __future__ import annotations
 

@@ -1,21 +1,7 @@
 """Policy / state-value heat maps of a trained grid agent.
 
-Java reference: core.plotting_rl.chart.GridAgentPlotter
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\plotting_rl\\chart\\GridAgentPlotter.java)
-
-Per Java's ``isNoDecisionCell = informer.isTerminal(state) || informer.isWall(state)``:
-"." for terminal-OR-wall cells, otherwise the greedy action arrow
-(``str(agent.choose_action_no_exploration(state))``) for the policy grid,
-or ``agent.read_value(state)`` rounded to ``nof_digits`` for the value
-grid -- the SAME no-decision rule applies to BOTH grids (ch4-analysis.md
-section 8).
-
-Although Java's ``GridAgentPlotter`` lives in the shared
-``core.plotting_rl.chart`` package, a repo-wide grep found no LATER
-chapter actually reuses it directly (chapter 6 builds its own multi-step
-variant instead) -- per ch3's established precedent of not pre-building a
-core plotting layer ahead of demonstrated need, this is translated as
-chapter-local Matplotlib (ch4-analysis.md section 8/10).
+Terminal and wall cells are marked as no-decision ("."); other cells
+show the greedy action arrow (policy) or rounded state value (values).
 """
 from __future__ import annotations
 

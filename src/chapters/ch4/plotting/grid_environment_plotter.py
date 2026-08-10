@@ -1,20 +1,7 @@
 """Static-layout heat map of a grid environment (walls/terminal/fail cells).
 
-Java reference: chapters.ch4.plotting.GridEnvironmentPlotter
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\plotting\\GridEnvironmentPlotter.java)
-
-For each cell, classifies as wall ("X") / terminal-non-fail ("T") / fail
-("F") / other ("."), rendered as a text-annotated heat map -- same shape
-as chapter 3's ``StateValueMemoryPlotter`` (text-in-cell heat map, reused
-pattern). Java's ``cellTypeMap`` has no entry for a state that is both
-wall AND terminal/fail (never happens in this chapter's scenarios), so
-only these four outcomes are exercised.
-
-Translated as chapter-local Matplotlib (not the shared XChart
-``GridPlotHelper``/``HeatMapChart`` infrastructure -- no Python
-equivalent exists, nor is one warranted per ch3's precedent of not
-pre-building a core plotting layer ahead of demonstrated cross-chapter
-reuse, see ch4-analysis.md section 8).
+Classifies each cell as wall, terminal, fail, or other, and renders it
+as a text-annotated heat map.
 """
 from __future__ import annotations
 

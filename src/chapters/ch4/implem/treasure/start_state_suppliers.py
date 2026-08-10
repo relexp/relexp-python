@@ -1,15 +1,7 @@
 """Treasure Hunt start-state suppliers.
 
-Java references (C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\treasure\\
-start_state_suppliers):
-* StartStateSupplierTreasureMostLeft.java -- fixed (0,1); WIRED into
-  ``TreasureRunnerFactory`` (the runner's actual supplier).
-* StartStateSupplierRandom.java -- rejection-sampled random non-terminal/
-  non-wall/non-fail state; rebuilds ``InformerTreasure`` fresh on every
-  call (mirrors Java exactly). NOT wired into ch4's own runner
-  (ch4-analysis.md section 2/4/9).
-* StartStateSupplierPositionGiven.java -- fixed, constructor-injected
-  state. Documented as a chapter-7-only dependency, not used by chapter 4.
+Includes a fixed start position (wired into the runner), a rejection-
+sampled random valid state, and a fixed constructor-injected state.
 """
 from __future__ import annotations
 

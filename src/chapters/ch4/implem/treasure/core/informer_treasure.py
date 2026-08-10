@@ -1,13 +1,7 @@
 """Query informer for the Treasure Hunt grid.
 
-Java reference: chapters.ch4.implem.treasure.core.InformerTreasure
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\treasure\\core\\
- InformerTreasure.java)
-
-Unlike Cliff/Road, ``is_wall`` actually consults wall states, and
-``reward_at_terminal_pos`` calls the per-state reward FUNCTION
-(``parameters.reward_at_goal_pos(state)``) for non-fail terminal states,
-not a constant (ch4-analysis.md section 6).
+Walls are tracked explicitly, and the terminal reward is computed via
+a per-state reward function rather than a constant.
 """
 from __future__ import annotations
 

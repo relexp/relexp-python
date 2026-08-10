@@ -1,11 +1,7 @@
 """Trains two exploration variants on the Treasure Hunt scenario and plots both.
 
-Java reference: run.ch4.RunnerTrainerTreasure
-(C:\\JavaCode\\relexp-java\\src\\run\\java\\ch4\\RunnerTrainerTreasure.java)
-
-Book-scale: ``TreasureRunnerFactory.produceDependencies()`` (both variants
-share the same base agent params; only the trainer's ``prob_random``
-schedule differs -- "low"/"high" exploration -- 100,000 episodes each).
+Both variants share the same base agent params; only the trainer's
+``prob_random`` schedule differs ("low"/"high" exploration).
 
 python -m run.ch4.runner_trainer_treasure
 """

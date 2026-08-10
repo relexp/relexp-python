@@ -1,19 +1,7 @@
 """A plain mutable bounded counter.
 
-Java reference: core.foundation.gadget.cond.Counter
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\foundation\\gadget\\cond\\Counter.java)
-
-``count`` starts at 0; ``min_count``/``max_count`` bound it.
-``increase()`` (count += 1), ``reset()`` (back to 0, NOT ``min_count``),
-``is_exceeded()``/``is_not_exceeded()`` (``count >= max_count``),
-``is_below_min_count()`` (``count < min_count``), ``of_max_count(max)``
-(``Counter(0, max)``), ``empty()`` (``Counter(0, 0)``).
-
-Note the verified Java quirk (ch4-analysis.md section 10): ``empty()``
-has ``max_count=0``, so it is IMMEDIATELY "exceeded" from construction --
-not an unbounded counter, despite the name. Its only Java use site
-(``TestStartStateSupplierRoadXPos1AnyLane``) uses it purely as a plain
-tally and never consults ``is_exceeded()``, so the quirk is latent there.
+``reset()`` returns ``count`` to 0 (not ``min_count``). Note: ``empty()``
+sets ``max_count=0``, so it is immediately "exceeded" from construction.
 """
 from __future__ import annotations
 

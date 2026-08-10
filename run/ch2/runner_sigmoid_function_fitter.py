@@ -1,14 +1,8 @@
 """Fits a bucketed/tabular memory to a sampled sigmoid function and plots
 the resulting (staircase-like) approximation.
 
-Java reference: run.ch2.RunnerSigmoidFunctionFitter
-(C:\\JavaCode\\relexp-java\\src\\run\\java\\ch2\\RunnerSigmoidFunctionFitter.java)
-
-Random sampling is unseeded (mirrors Java's unseeded ``Math.random()``), so
-exact fitted values are not reproducible run-to-run -- only the
-shape/convergence behavior is meaningful, per ch2-analysis.md section 10.
-
-python -m run.ch2.runner_sigmoid_function_fitter
+Sampling is unseeded, so exact fitted values vary between runs; only the
+shape/convergence behavior is meaningful.
 """
 from __future__ import annotations
 

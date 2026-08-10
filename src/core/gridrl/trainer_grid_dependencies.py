@@ -1,27 +1,8 @@
 """The stateful bundle both chapter-4 one-step TD trainers drive directly.
 
-Java reference: core.gridrl.TrainerGridDependencies
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\TrainerGridDependencies.java)
-
-Wraps ``agent``/``environment``/``trainer_parameters``/
-``start_state_supplier``/``informer_params`` plus derived state built by
-``.of(...)``: ``lr_and_prob_rand_decay`` (two independent
-``LogarithmicDecay`` schedules), ``counters`` (step + episode caps), and
-``experiences`` (a mutable per-episode experience buffer). Both
-``TrainerOneStepTdQLearning`` and ``TrainerOneStepTdSarsa`` drive their
-episode loops entirely through this object's convenience methods
-(ch4-analysis.md section 4/10 -- "a large, stateful god object... resist
-the urge to clean up its API surface", since both trainers are written
-against its exact mutation sequence).
-
-Java's ``CpuTimer timer`` field is dropped: it is purely a wall-clock
-logging concern with no RL-behavioral role (ch4-analysis.md section 4/10;
-no test exercises a timer/``clear_timer`` method). Java's
-``StartStateGridSupplierI`` parameter type is structurally identical to
-the already-translated ``StartStateSupplierGridI`` Protocol, so no second
-Protocol is introduced (ch4-analysis.md section 4/10 -- both are near-
-duplicate Java interfaces, flagged there as a Java-internal
-inconsistency, not translated as two Python types).
+Wraps agent/environment/trainer parameters/start-state supplier/informer
+plus derived state built by ``.of(...)``: decay schedules, step/episode
+counters, and a mutable per-episode experience buffer.
 """
 from __future__ import annotations
 

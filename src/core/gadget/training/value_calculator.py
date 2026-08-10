@@ -1,28 +1,8 @@
 """Pure value/TD-target arithmetic shared by every one-step TD agent.
 
-Java reference: core.foundation.gadget.training.ValueCalculator
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\foundation\\gadget\\training\\ValueCalculator.java)
-
-    calculateSingleStepValue(reward, discount, valueNext) = reward + discount*valueNext
-    calculateManyStepsValue(sumRewards, discountPowN, valueFuture) = sumRewards + discountPowN*valueFuture
-    calculateAdvantage(valueFuture, valuePresent) = valueFuture - valuePresent
-    calculateTemporalDifferenceError(reward, discount, valueNext, valuePresent)
-        = calculateSingleStepValue(reward, discount, valueNext) - valuePresent
-    calculateTargetValue(isTerminal, reward, qNextMax, discount)
-        = isTerminal ? reward : calculateSingleStepValue(reward, discount, qNextMax)
-
-Pure static/stateless functions in Java (``@UtilityClass``); translated as
-free functions, per this module's existing precedent
-(src/core/gadget/training/train_data.py). This is a genuine shared
-dependency, not chapter-4-local: both ``AgentQLearningGrid`` and
-``AgentSarsaGrid`` call ``calculate_target_value`` directly
-(ch4-analysis.md section 4).
-
-``calculate_target_value`` is the function distinguishing correct
-Q-Learning/Sarsa target computation from common translation bugs: reward
-must be added AFTER discounting the bootstrapped value, and terminal
-transitions must short-circuit to the bare reward (no bootstrap term at
-all, not even multiplied by zero).
+Terminal transitions short-circuit to the bare reward in
+``calculate_target_value``; otherwise the reward is added after
+discounting the bootstrapped value.
 """
 from __future__ import annotations
 

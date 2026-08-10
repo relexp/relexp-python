@@ -1,17 +1,6 @@
 """A collection of training samples: input vectors paired with scalar outputs.
 
-Java reference: core.foundation.gadget.training.TrainData
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\foundation\\gadget\\training\\TrainData.java)
-
-Only the subset chapter 2 needs is translated here (per
-translation/ch2-analysis.md section 4): ``empty``, ``add_list_in``,
-``n_samples``, ``input_as_list``, ``output``. ``create_batch`` depends on
-``RandUtil.randomIndices``, which is unused by chapter 2 and intentionally
-not translated in this pass; ``clear``/``to_string`` are likewise omitted
-as unused Java ceremony -- add them if a later chapter needs them.
-
-The Java class is a record wrapping ``List<double[]>`` + ``List<Double>``;
-here that's a small mutable dataclass over plain Python lists.
+A small mutable dataclass wrapping parallel lists of inputs and outputs.
 """
 from __future__ import annotations
 

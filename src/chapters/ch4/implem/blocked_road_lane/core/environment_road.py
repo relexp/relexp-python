@@ -1,20 +1,8 @@
 """The Blocked Road Lane grid environment.
 
-Java reference: chapters.ch4.implem.blocked_road_lane.core.EnvironmentRoad
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\blocked_road_lane\\core\\
- EnvironmentRoad.java)
-
-The car's x-position ALWAYS advances by 1 each step, regardless of the
-chosen action; y changes only via N (+1)/S (-1), then clips to bounds
-(no wall concept). Reward rule (a GENUINE, scenario-specific difference
-from Cliff/Treasure, ch4-analysis.md section 6):
-
-    reward = (terminal ? reward_at_terminal_pos(s_next) : 0)
-           + (is_moving_N_or_S ? reward_move : 0)
-
-i.e. the move penalty is charged ONLY when changing lanes (N/S), never
-when going straight (E) -- do not reuse a shared "reward = terminal +
-unconditional move" helper here.
+The car's x-position always advances by 1 each step; y changes only via
+N/S actions, clipped to bounds. The move penalty applies only when
+changing lanes (N/S), never when going straight (E).
 """
 from __future__ import annotations
 

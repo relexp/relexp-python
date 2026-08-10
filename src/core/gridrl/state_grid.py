@@ -1,20 +1,6 @@
 """An immutable (x, y) integer coordinate in a grid environment.
 
-Java reference: core.gridrl.StateGrid
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\StateGrid.java)
-
-Java wraps a private ``VariablesGrid(x, y)`` and hand-writes
-``equals``/``hashCode`` purely to work around Lombok/record boilerplate.
-The idiomatic Python translation is a plain ``@dataclass(frozen=True)``
-with ``x``/``y`` fields, which is hashable and value-equal for free --
-usable directly as a dict/set key, exactly like Java's ``StateGrid`` is
-used as ``Set<StateGrid>``/``Map<StateGrid, Double>`` keys throughout
-``core.gridrl`` and chapter 3.
-
-Java's trivial ``PosXyInt(x, y)`` record (used only for ``clip``'s
-min/max bounds) is not translated as a dedicated class per
-ch3-analysis.md section 4 -- plain ``(x, y)`` int tuples are used
-instead.
+Hashable and value-equal, so it is usable directly as a dict/set key.
 """
 from __future__ import annotations
 

@@ -1,21 +1,7 @@
 """The delta-rule fitter at the heart of chapter 2.
 
-Java reference: chapters.ch2.domain.fitting.MemoryFitterOutput
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch2\\domain\\fitting\\MemoryFitterOutput.java)
-
-Update rule, applied once per training sample per call to ``fit``:
-
-    error = target - memory[bucket]
-    memory[bucket] = memory[bucket] + learning_rate * error
-
-Out-of-range handling is intentionally asymmetric (preserved from Java):
-``fit`` silently skips samples whose input has no bucket (Java logs via
-``java.util.logging`` and continues; here we simply skip -- no exception,
-no bucket touched), whereas ``read`` raises ``ValueError`` for an input with
-no bucket (Java: ``Preconditions.checkArgument``).
-
-``ConditionalsUtil.executeOneOfTwo`` (Java ceremony for branching) is
-translated as a plain ``if/else``, per ch2-analysis.md section 4/10.
+Applies ``memory[bucket] += learning_rate * (target - memory[bucket])``
+once per training sample.
 """
 from __future__ import annotations
 

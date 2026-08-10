@@ -1,11 +1,6 @@
 """Discrete/tabular memory: bucket index -> value, with a default fallback.
 
-Java reference: chapters.ch2.domain.fitting.TabularMemory
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch2\\domain\\fitting\\TabularMemory.java)
-
-Used primarily by MemoryFitterOutput to hold the fitted delta-rule values,
-one per bucket. Unseen buckets read back as ``parameters.default_memory_value``
-rather than raising (Java: ``memory.getOrDefault(index, defaultMemoryValue)``).
+Used by the delta-rule fitters to hold fitted values, one per bucket.
 """
 from __future__ import annotations
 

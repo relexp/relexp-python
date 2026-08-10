@@ -1,16 +1,7 @@
 """Blocked Road Lane start-state suppliers.
 
-Java references (C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\
-blocked_road_lane\\start_state_suppliers):
-* StartStateSupplierRoadMostLeftAnyLane.java -- uniform pick from
-  {(0,0), (0,1)}; WIRED into ``RoadRunnerFactory`` (all four of the Road
-  runner's trained variants).
-* StartStateSupplierRoadXPos1AnyLane.java -- uniform pick from
-  {(1,0), (1,1)}; NOT wired into the runner, but has its own dedicated
-  Java test.
-
-Java samples via ``RandUtil.getRandomIntNumber(0, list.size())`` --
-a uniform pick over a 2-element list, equivalent to ``random.choice``.
+Uniform random pick over two candidate start positions: one at x=0
+(wired into the runner) and one at x=1 (used only in tests).
 """
 from __future__ import annotations
 

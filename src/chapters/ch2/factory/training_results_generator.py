@@ -1,14 +1,7 @@
 """Generates convergence series for each learning rate.
 
-Java reference: chapters.ch2.factory.TrainingResultsGenerator
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch2\\factory\\TrainingResultsGenerator.java)
-
-For each learning rate: builds a fresh FitterSingleParameter (params with
-that learning rate substituted in), trains it against a single fixed sample
-(input=[0], target=OUTPUT_TARGET=1.0) for ``nof_iterations`` iterations,
-recording ``fitter.read(0)`` after each iteration, then prepends
-``START_W`` to the front of the series. Each series therefore has length
-``nof_iterations + 1``.
+Trains a fresh fitter per learning rate against a fixed target, recording
+the fitted value after each iteration.
 """
 from __future__ import annotations
 

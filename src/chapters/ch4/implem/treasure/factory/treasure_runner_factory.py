@@ -1,19 +1,7 @@
 """Assembles the Treasure Hunt runner's dependencies (low- vs. high-exploration).
 
-Java reference: chapters.ch4.implem.treasure.factory.TreasureRunnerFactory
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\treasure\\factory\\
- TreasureRunnerFactory.java)
-
-Both trained variants use the SAME agent parameters (``produce_base()``);
-only the TRAINER parameters differ (little vs. much exploration --
-ch4-analysis.md section 6). Each variant is built via its own
-``TrainerGridDependencies.of(...)`` call (not a wither off a shared base),
-so each gets its own correctly-scoped learning-rate/prob-random decay
-schedule.
-
-``produce_dependencies`` accepts an overridable ``n_episodes`` (applied to
-both trainer-parameter variants before ``.of(...)``), following the same
-testability pattern as ``cliff_runner_factory.produce_dependencies``.
+Both trained variants share the same agent parameters; only the
+trainer's exploration schedule differs.
 """
 from __future__ import annotations
 

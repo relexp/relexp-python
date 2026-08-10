@@ -1,14 +1,6 @@
 """Static layout viewer for chapter 4's three grid scenarios -- no training.
 
-Java reference: run.ch4.RunnerPlotterGridEnvironment
-(C:\\JavaCode\\relexp-java\\src\\run\\java\\ch4\\RunnerPlotterGridEnvironment.java)
-
-Java builds all three environments (Road, Cliff, Treasure, in that list
-order) and plots ONE of them, selected by a static
-``INDEX_ENVIRONMENT_TO_SHOW`` field (default ``2`` = Treasure). Per
-ch4-test-notes.md, ``main`` accepts an ``environment`` name instead of a
-list index (clearer for a keyword argument), defaulting to the SAME
-environment Java shows by default ("Treasure").
+Plots one of Road/Cliff/Treasure, selected by name (default "Treasure").
 
 python -m run.ch4.runner_plotter_grid_environment
 """

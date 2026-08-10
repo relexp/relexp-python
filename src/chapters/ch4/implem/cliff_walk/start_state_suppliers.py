@@ -1,26 +1,8 @@
 """Cliff Walk start-state suppliers.
 
-Java references (C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\cliff_walk\\
-start_state_suppliers):
-* StartStateSupplierCliffLowerLeft.java -- fixed (0,0); used directly by
-  ``TestTrainerQLearningCliff``, NOT wired into the main runner.
-* StartStateSupplierCliffXis0RandomY.java -- x=0, y uniformly random;
-  WIRED into ``CliffRunnerFactory`` (the runner's actual supplier).
-* StartStateSupplierCliffRandomNotTerminal.java -- rejection-sampled
-  random (x,y), unused by runner/tests except by name in docs.
-
-All three implement the structural ``StartStateSupplierGridI`` Protocol
-(ch4-analysis.md section 4/10 -- Java's near-duplicate
-``StartStateGridSupplierI`` is not given a second Python type).
-
-``StartStateSupplierCliffXis0RandomY``/``StartStateSupplierCliffRandomNotTerminal``
-sample via Java's ``RandUtil.getRandomIntNumber(minInclusive, maxExclusive)``
-semantics, i.e. ``[minInclusive, maxExclusive)`` -- translated as
-``random.randrange(min_inclusive, max_exclusive)`` with the SAME two
-arguments Java passes (``yMinMax.getSecond() - 1`` as the exclusive upper
-bound), not a naive ``random.randint(y_min, y_max - 1)`` (inclusive on
-both ends), to avoid silently allowing an extra row Java never produces
-(ch4-analysis.md section 6/10).
+Three variants: fixed lower-left (0,0); x=0 with uniformly random y (the
+one wired into the runner); and rejection-sampled random, non-terminal
+(x,y). All implement the structural ``StartStateSupplierGridI`` protocol.
 """
 from __future__ import annotations
 

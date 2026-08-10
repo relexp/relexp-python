@@ -1,16 +1,7 @@
 """The four compass-direction actions available in a grid environment.
 
-Java reference: core.gridrl.ActionGrid, core.gridrl.GridActionProperties
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\ActionGrid.java,
- .../GridActionProperties.java)
-
-Java models this as a 4-member enum, each wrapping a
-``GridActionProperties(deltaX, deltaY, arrow)`` record. The idiomatic
-Python translation is a single ``Enum`` whose members carry ``(delta_x,
-delta_y, arrow)`` directly -- no separate properties class is warranted.
-
-``str(action)`` mirrors Java's ``toString()`` override, which returns the
-arrow symbol rather than the member name.
+Each member carries ``(delta_x, delta_y, arrow)``; ``str(action)``
+returns the arrow glyph rather than the member name.
 """
 from __future__ import annotations
 

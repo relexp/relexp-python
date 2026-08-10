@@ -1,25 +1,9 @@
 """Exponential/logarithmic decay schedule fit from (start, end, duration).
 
-Java reference: core.foundation.gadget.math.LogarithmicDecay
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\foundation\\gadget\\math\\LogarithmicDecay.java)
-
-https://en.wikipedia.org/wiki/Exponential_decay
-
     out(t) = e^C * e^(-gamma*t)
 
-``C`` and ``gamma`` are fit so that ``out(0) == out_start`` and
-``out(time_end) == out_end``:
-
-    C = ln(out_start)
-    gamma = -ln(max(SMALL, out_end) / out_start) / time_end
-
-Reused by chapters 5, 6, 8, 10, 12 in addition to chapter 3, where
-``LogarithmicDecay(0.01, 0.01, nFits)`` (start == end) makes the schedule
-degenerate to a constant 0.01 -- this is intentional chapter-3 behavior,
-not a bug to "fix" here.
-
-Java's ``Preconditions.checkArgument`` failures are translated as
-``ValueError``, consistent with the rest of this codebase.
+``C`` and ``gamma`` are chosen so that ``out(0) == out_start`` and
+``out(time_end) == out_end``.
 """
 from __future__ import annotations
 

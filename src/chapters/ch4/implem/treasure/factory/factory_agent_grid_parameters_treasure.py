@@ -1,14 +1,7 @@
 """Factory for Treasure Hunt agent parameters.
 
-Java reference: chapters.ch4.implem.treasure.factory.FactoryAgentGridParametersTreasure
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\treasure\\factory\\
- FactoryAgentGridParametersTreasure.java)
-
-``produce_low_exp_high_default_value()`` exists for structural parity with
-Java but is NOT wired into ``TreasureRunnerFactory``'s dependencies -- both
-trained variants there use ``produce_base()`` (ch4-analysis.md section 6:
-Treasure's "low/high exploration" naming refers to the trainer's
-``prob_random`` schedule, not the agent's default Q-value).
+``produce_low_exp_high_default_value`` is provided for completeness but
+is not used by the runner's trained variants.
 """
 from __future__ import annotations
 

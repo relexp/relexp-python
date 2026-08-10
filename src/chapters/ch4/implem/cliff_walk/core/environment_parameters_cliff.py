@@ -1,14 +1,7 @@
 """Static layout/reward configuration for the Cliff Walk grid.
 
-Java reference: chapters.ch4.implem.cliff_walk.core.EnvironmentParametersCliff
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\cliff_walk\\core\\
- EnvironmentParametersCliff.java)
-
-Java is a Lombok ``@Builder record``. Translated as a frozen dataclass --
-construction always goes through
-``factory.factory_environment_parameters_cliff.produce()``, so no
-builder boilerplate is warranted in Python (CLAUDE.md: "avoid unnecessary
-Java-style boilerplate").
+A frozen dataclass; construction always goes through
+``factory.factory_environment_parameters_cliff.produce()``.
 """
 from __future__ import annotations
 

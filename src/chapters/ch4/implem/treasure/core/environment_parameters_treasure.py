@@ -1,14 +1,7 @@
 """Static layout/reward configuration for the Treasure Hunt grid.
 
-Java reference: chapters.ch4.implem.treasure.core.EnvironmentParametersTreasure
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\treasure\\core\\
- EnvironmentParametersTreasure.java)
-
-Unlike Cliff's/Road's terminal reward (a plain float), Treasure's
-``reward_at_goal_pos`` is a per-state reward FUNCTION (Java:
-``Function<StateGrid, Double>``) -- translated as
-``Callable[[StateGrid], float]``, since the small (10) and big (100)
-treasures pay different amounts (ch4-analysis.md section 6).
+The goal reward is a per-state function (not a constant), since the
+small and big treasures pay different amounts.
 """
 from __future__ import annotations
 

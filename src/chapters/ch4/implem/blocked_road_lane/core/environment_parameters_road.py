@@ -1,12 +1,7 @@
 """Static layout/reward configuration for the Blocked Road Lane environment.
 
-Java reference: chapters.ch4.implem.blocked_road_lane.core.EnvironmentParametersRoad
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\blocked_road_lane\\core\\
- EnvironmentParametersRoad.java)
-
-``reward_at_fail_pos`` is a ``MeanAndStd`` (not a plain float) -- the fail
-reward can be sampled stochastically from ``Normal(mean, std)``
-(ch4-analysis.md section 4/6).
+The fail reward is a MeanAndStd, allowing it to be sampled
+stochastically rather than fixed.
 """
 from __future__ import annotations
 

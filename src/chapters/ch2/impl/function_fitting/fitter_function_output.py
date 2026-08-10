@@ -1,21 +1,7 @@
 """Bucketed function fitter: wraps MemoryFitterOutput with clipped reads.
 
-Java references:
-* chapters.ch2.impl.function_fitting.FitterFunctionOutput
-* chapters.ch2.impl.function_fitting.FitterOutCalculator
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch2\\impl\\function_fitting\\FitterFunctionOutput.java,
- .../FitterOutCalculator.java)
-
-Java splits the batch-read/clipping logic into a separate
-``FitterOutCalculator`` collaborator; here it's folded in as a private
-method since it's a five-line helper with a single caller, per
-CLAUDE.md's "avoid unnecessary Java-style boilerplate".
-
-``read`` delegates straight to the underlying ``MemoryFitterOutput.read``
-(no clipping -- can raise ``ValueError`` for out-of-range input).
-``read_list`` clips each x into ``[-range, range - margin]`` (margin
-subtracted from the upper bound only -- preserve this exact asymmetry)
-before reading, so it never raises even for far out-of-range input.
+``read`` can raise for out-of-range input; ``read_list`` clips each x
+into range first, so it never raises.
 """
 from __future__ import annotations
 

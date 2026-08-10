@@ -1,17 +1,7 @@
 """Epsilon-greedy action selection over a grid state-action memory.
 
-Java reference: core.gridrl.ActionSelectorGrid
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\ActionSelectorGrid.java)
-
-    chooseActionEpsilonGreedy(state, probRandom, memory):
-        return (random() < probRandom) ? randomValidAction() : argmaxValidAction(state, memory)
-
-``argmaxValidAction`` picks the FIRST valid action (in
-``informer.getValidActions()`` iteration order) whose value equals
-``memory.getValueOfBestAction(state)`` -- ties are broken by the
-informer's declared action order, not randomly. This is the exact
-mechanism both ``AgentQLearningGrid`` and ``AgentSarsaGrid`` delegate to
-for their behavior policy.
+Ties among best-valued actions are broken by the informer's declared
+action order, not randomly.
 """
 from __future__ import annotations
 

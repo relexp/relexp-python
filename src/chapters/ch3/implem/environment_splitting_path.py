@@ -1,21 +1,8 @@
 """The chapter-3 "splitting path" grid environment.
 
-Java reference: chapters.ch3.implem.splitting_path_problem.EnvironmentSplittingPath
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch3\\implem\\splitting_path_problem\\EnvironmentSplittingPath.java)
-
-Implements ``core.gridrl.EnvironmentGridI`` (``name``, ``step``,
-``informer``). ``step`` logic (preserve exactly, see ch3-analysis.md
-section 6): apply the action's delta and clip to grid bounds to get a
-candidate next state; if that candidate is a wall, fall back to the
-ORIGINAL state (not the clipped candidate); terminal/fail flags are
-determined from the resulting state; reward is the terminal reward (if
-terminal) PLUS the move reward -- additive, not either/or (move reward
-happens to be 0 in this chapter, but the formula matters for reuse by
-chapters 5/6).
-
-Exposes ``parameters`` as a plain attribute (used by
-``run/ch3/runner_policy_evaluator_splitting_path.py`` to build the policy
-map, mirroring Java's ``dependencies.environment().getParameters()``).
+On a wall collision, falls back to the original state rather than the
+clipped candidate. Reward is the terminal reward plus the move reward,
+additive rather than either/or.
 """
 from __future__ import annotations
 

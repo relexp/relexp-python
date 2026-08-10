@@ -1,14 +1,7 @@
 """Factory for Blocked Road Lane trainer parameters.
 
-Java reference: chapters.ch4.implem.blocked_road_lane.factory.TrainerParametersFactoryRoad
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\blocked_road_lane\\factory\\
- TrainerParametersFactoryRoad.java)
-
-``produce_low_learning_high_exploration`` keeps a CONSTANT low learning
-rate (0.1 -> 0.1, start==end degenerates ``LogarithmicDecay`` to a
-constant, same trick as chapter 3's learning rate -- ch4-analysis.md
-section 4), while inheriting the high-exploration ``prob_random`` schedule
-from ``produce_high_learning_rate_and_exploration``.
+``produce_low_learning_high_exploration`` keeps a constant low learning
+rate while inheriting the high-exploration ``prob_random`` schedule.
 """
 from __future__ import annotations
 

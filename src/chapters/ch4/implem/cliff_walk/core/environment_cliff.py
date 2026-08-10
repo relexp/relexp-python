@@ -1,15 +1,8 @@
 """The Cliff Walk grid environment.
 
-Java reference: chapters.ch4.implem.cliff_walk.core.EnvironmentCliff
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\cliff_walk\\core\\
- EnvironmentCliff.java)
-
-Implements ``core.gridrl.EnvironmentGridI`` (``name``, ``step``,
-``informer``). ``step`` (preserve exactly, ch4-analysis.md section 6):
-apply the action's delta and clip to grid bounds -- Cliff has no walls, so
-the clipped candidate IS the next state (unlike Treasure); terminal/fail
-flags come from the resulting state; reward = terminal reward (if
-terminal, else 0) PLUS the (unconditional, every-step) move reward.
+Implements ``core.gridrl.EnvironmentGridI``. ``step`` applies the action's
+delta and clips to grid bounds (no walls); reward is the terminal reward
+(if terminal, else 0) plus the unconditional per-step move reward.
 """
 from __future__ import annotations
 

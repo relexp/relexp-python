@@ -1,37 +1,7 @@
 """Maps a continuous value to a discrete bucket index within a bounded interval.
 
-Java reference: core.foundation.gadget.math.BucketFinder
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\foundation\\gadget\\math\\BucketFinder.java)
-
-The Java class is built around Guava's ``Range`` (``Range.closed`` /
-``Range.openClosed``). Rather than porting Guava's ``Range`` type, this
-translation exposes the two shapes chapter 2 actually needs as named
-factory constructors:
-
-* :meth:`BucketFinder.closed` -- interval ``[low, high]`` (both endpoints
-  included), used by ``FitterFunctionFactory`` to bucket a bounded range.
-* :meth:`BucketFinder.open_closed` -- interval ``(low, high]`` (lower
-  endpoint excluded), used by ``FitterSingleParameter`` with
-  ``low=-inf, high=inf`` to get a single "infinite" bucket regardless of
-  input value.
-
-Values outside the interval have no bucket, mirrored here as ``None``
-(the natural Python analogue of Java's ``Optional<Integer>``).
-
-Java computes the bucket index as
-``(int) ((value - range.lowerEndpoint()) / bucketSize)``. For any value
-actually inside the range, ``value - lowerEndpoint`` is non-negative, so
-this truncating cast is equivalent to a floor division -- this
-translation uses ``math.floor`` directly.
-
-When the lower endpoint is ``-Infinity`` (the ``FitterSingleParameter``
-case), Java's ``(int)`` cast of ``Double.POSITIVE_INFINITY`` silently
-saturates to ``Integer.MAX_VALUE``, so every finite value happens to land
-on the same bucket index. Python raises ``OverflowError`` on
-``math.floor(inf)``, so that trick cannot be ported literally; instead
-this case is special-cased to return a single fixed bucket (``0``) for
-every value inside the range, which preserves the only behavior that
-matters: all finite values collapse into one bucket.
+``closed`` covers ``[low, high]``; ``open_closed`` covers ``(low, high]``.
+Values outside the interval map to ``None``.
 """
 from __future__ import annotations
 

@@ -1,14 +1,4 @@
-"""Structural interface for agents that act in a grid environment.
-
-Java reference: core.gridrl.AgentGridI
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\AgentGridI.java)
-
-Plain interface, no default logic -- translated as a ``typing.Protocol``,
-consistent with ``EnvironmentGridI``/``StartStateSupplierGridI``. Java's
-``getAgentParameters()`` getter is exposed as the ``agent_parameters``
-property, matching this codebase's established @Getter-to-attribute
-convention (e.g. ch3's ``dependencies.memory``).
-"""
+"""Structural interface for agents that act in a grid environment."""
 from __future__ import annotations
 
 from typing import Protocol

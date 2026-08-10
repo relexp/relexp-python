@@ -1,16 +1,5 @@
 """Standalone visualization of the logarithmic learning-rate decay
 schedule's shape, independent of any environment.
-
-Java reference: run.ch3.RunnerLogarithmicDecay
-(C:\\JavaCode\\relexp-java\\src\\run\\java\\ch3\\RunnerLogarithmicDecay.java)
-
-Java hard-codes ``OUT_END = 0.01``, ``ITERATION_END = 10_001``, and
-``START_LIST = [90d, 50d, 10d]`` as static fields. Per ch3-test-notes.md
-("Runner coverage"), ``main`` accepts these as overridable keyword
-parameters (defaulting to the same book-scale values) plus a ``show``
-flag, and returns the chart ``Axes``.
-
-python -m run.ch3.runner_logarithmic_decay
 """
 from __future__ import annotations
 

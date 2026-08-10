@@ -1,16 +1,7 @@
 """Query informer for the Blocked Road Lane environment.
 
-Java reference: chapters.ch4.implem.blocked_road_lane.core.InformerRoadParams
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\blocked_road_lane\\core\\
- InformerRoadParams.java)
-
-``reward_at_terminal_pos`` -- unlike Cliff/Treasure -- does NOT call
-``validate_terminal_state`` first; it just checks ``is_fail`` and either
-samples fresh from ``Normal(mean, std)`` (fail) or returns ``0.0`` (goal:
-reaching the goal has no bonus in Road, only avoiding the fail state
-matters, ch4-analysis.md section 6). ``std=0`` (the "fixed fail reward"
-variant) degenerates to always returning exactly ``mean`` -- both variants
-go through the SAME sampling code path, no special-casing needed.
+At the goal, reward is 0; at the fail state, reward is sampled from
+Normal(mean, std) (std=0 degenerates to a fixed fail reward).
 """
 from __future__ import annotations
 

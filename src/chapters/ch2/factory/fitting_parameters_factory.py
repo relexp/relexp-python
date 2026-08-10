@@ -1,8 +1,4 @@
-"""Default FittingParameters for chapter 2.
-
-Java reference: chapters.ch2.factory.FittingParametersFactory
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch2\\factory\\FittingParametersFactory.java)
-"""
+"""Default FittingParameters for chapter 2."""
 from __future__ import annotations
 
 from src.chapters.ch2.domain.fitting.fitting_parameters import FittingParameters

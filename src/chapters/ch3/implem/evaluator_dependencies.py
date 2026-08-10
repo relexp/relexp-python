@@ -1,12 +1,7 @@
 """Bundles everything ``PolicyEvaluatorSplittingPath.evaluate`` needs.
 
-Java reference: chapters.ch3.implem.splitting_path_problem.EvaluatorDependencies
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch3\\implem\\splitting_path_problem\\EvaluatorDependencies.java)
-
-Java is a Lombok ``@Builder record``. ``error_list`` and ``memory`` are
-mutated in place during ``evaluate`` (Java: ``d.errorList().clear()`` /
-``.add(...)``, ``d.memory().fit(...)``), so this is translated as a plain
-(mutable) dataclass rather than a frozen one.
+A mutable dataclass, since ``error_list`` and ``memory`` are both updated
+in place during evaluation.
 """
 from __future__ import annotations
 

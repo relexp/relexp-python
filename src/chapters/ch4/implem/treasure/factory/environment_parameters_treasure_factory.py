@@ -1,14 +1,7 @@
 """Factory for the book-scale Treasure Hunt grid layout.
 
-Java reference: chapters.ch4.implem.treasure.factory.EnvironmentParametersTreasureFactor
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\treasure\\factory\\
- EnvironmentParametersTreasureFactor.java -- note the Java class name typo
- "Factor", not "Factory"; the Python module is named without the typo
- per ch4-analysis.md section 9).
-
-10x4 grid (x in [0,9], y in [0,3]) with walls, several fail cells, and two
-differently-rewarded goal cells: a "small" treasure at (4,0) worth 10, a
-"big" treasure at (9,1) worth 100.
+10x4 grid with walls and fail cells, plus two goal cells of different
+value: a small treasure (10) and a big treasure (100).
 """
 from __future__ import annotations
 

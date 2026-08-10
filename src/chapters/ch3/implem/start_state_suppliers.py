@@ -1,28 +1,9 @@
-"""Chapter-3 start-state suppliers.
+"""Chapter-3 start-state suppliers implementing ``StartStateSupplierGridI``.
 
-Java reference:
-chapters.ch3.implem.splitting_path_problem.StartStateSupplierGridRandomSplitting,
-StartStateSupplierGridMostLeftSplitting
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch3\\implem\\splitting_path_problem\\
- StartStateSupplierGridRandomSplitting.java, StartStateSupplierGridMostLeftSplitting.java)
-
-Both implement ``core.gridrl.StartStateSupplierGridI``.
-
-* ``StartStateSupplierGridRandomSplitting`` -- the supplier actually wired
-  into the runner (via ``EvaluatorDependenciesFactory``). Picks uniformly
-  at random from ALL valid non-wall states (``InformerSplitting.get_all_states()``,
-  i.e. ``states_except_split`` union the split state itself). Matches
-  Java's behavior of rebuilding the parameters/informer fresh on every
-  call rather than caching them -- kept as a literal translation per
-  ch3-analysis.md section 10 ("a Python translator may reasonably
-  simplify this... but should note the deviation"; here it is preserved
-  rather than simplified, since it doesn't change observable RL behavior
-  either way and keeps this file trivially comparable to the Java
-  source).
-* ``StartStateSupplierGridMostLeftSplitting`` -- always returns the fixed
-  state (0,1). NOT wired into the runner (Java comment: "will not work,
-  only fitted from start state") -- kept as a documented, unused
-  alternative.
+``StartStateSupplierGridRandomSplitting`` is the one wired into the
+runner; it picks uniformly at random among all valid non-wall states.
+``StartStateSupplierGridMostLeftSplitting`` always returns the fixed
+state (0,1) and is unused.
 """
 from __future__ import annotations
 

@@ -1,14 +1,6 @@
 """Immutable parameter bundle for the chapter 2 delta-rule fitters.
 
-Java reference: chapters.ch2.domain.fitting.FittingParameters
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch2\\domain\\fitting\\FittingParameters.java)
-
-The Java type is a Lombok ``@Builder @With record`` -- immutable, with a
-generated ``withX`` method per field. The Python translation is a frozen
-dataclass; ``dataclasses.replace`` covers the ``withX`` use case (see
-``TrainingResultsGenerator.getTrainingResults``'s ``par0.withLearningRate(lr)``,
-translated as ``dataclasses.replace(par0, learning_rate=lr)``) without needing
-bespoke ``with_*`` methods.
+Use ``dataclasses.replace`` to derive a modified copy of an instance.
 """
 from __future__ import annotations
 

@@ -1,25 +1,8 @@
 """Q-Learning agent for grid environments (off-policy one-step TD control).
 
-Java reference: chapters.ch4.domain.agent.AgentQLearningGrid
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\domain\\agent\\AgentQLearningGrid.java)
-
-    chooseAction(state, probRandom) -> actionSelector.chooseActionEpsilonGreedy(...)
-    calculateValueTarget(e):
-        qNextMax = memory.getValueOfBestAction(e.stateNext())
-        return ValueCalculator.calculateTargetValue(
-            e.isTransitionToTerminal(), e.reward(), qNextMax, agentParameters.discountFactor())
-
-The defining Q-Learning trait (ch4-analysis.md section 6): OFF-POLICY --
-bootstraps off the MAX over next-state action values, independent of
-whichever action might actually be chosen next (even if the experience
-happens to carry an ``action_next``, e.g. because it was built by a
-Sarsa-shaped trainer -- see ``test_trainers_road.py``'s documented Java
-test quirk).
-
-``memory``/``action_selector`` are exposed as plain public attributes
-(mirroring Java's ``@Getter`` on the corresponding fields), used directly
-by ``tests/chapters/ch4/test_agent_q_learning_grid.py`` to pre-seed
-next-state values without a ``fit_memory`` round-trip.
+Bootstraps off the max over next-state action values, independent of
+whichever action might actually be chosen next. ``memory``/
+``action_selector`` are exposed as plain public attributes.
 """
 from __future__ import annotations
 

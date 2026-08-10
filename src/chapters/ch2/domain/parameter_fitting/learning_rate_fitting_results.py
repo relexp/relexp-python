@@ -1,11 +1,7 @@
 """Maps each learning rate to its fitted-value series over training iterations.
 
-Java reference: chapters.ch2.domain.parameter_fitting.LearningRateFittingResults
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch2\\domain\\parameter_fitting\\LearningRateFittingResults.java)
-
-Thin wrapper around ``dict[float, list[float]]``. Kept as a small dedicated
-type rather than a bare dict because it carries meaning (``add``/
-``get_outputs``) and is consumed directly by the single-parameter plotter.
+Thin wrapper around ``dict[float, list[float]]``, consumed by the
+single-parameter plotter.
 """
 from __future__ import annotations
 

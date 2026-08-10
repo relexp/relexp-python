@@ -1,13 +1,6 @@
 """A scalar "single memory cell" fitter -- a special case of MemoryFitterOutput.
 
-Java reference: chapters.ch2.impl.parameter_fitting.FitterSingleParameter
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch2\\impl\\parameter_fitting\\FitterSingleParameter.java)
-
-Built over a single infinite bucket (Java: ``BucketFinder.of(Range.openClosed(
--inf, inf), 1)``; here: ``BucketFinder.open_closed(-inf, inf, 1)``), so every
-finite input value maps to the same bucket regardless of its value -- this
-fitter is literally a special case of the bucketed delta-rule fitter, not a
-separate implementation.
+Built over a single infinite bucket, so every input maps to the same cell.
 """
 from __future__ import annotations
 

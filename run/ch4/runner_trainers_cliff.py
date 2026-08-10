@@ -1,14 +1,7 @@
 """Trains Q-Learning and Sarsa on the Cliff Walk scenario and plots both.
 
-Java reference: run.ch4.RunnerTrainersCliff
-(C:\\JavaCode\\relexp-java\\src\\run\\java\\ch4\\RunnerTrainersCliff.java)
-
-Book-scale: ``CliffRunnerFactory.produceDependencies()`` (Sutton-style
-agent params -- optimistic init + TD clipping -- and
-``TrainerParametersFactoryCliff.produceManyEpisodes()`` = 5000 episodes).
-Per ch4-test-notes.md, ``main`` accepts an overridable ``n_episodes``
-(default 5000, matching Java's hard-coded value) so this runner is
-testable at small scale, and returns ``(dependencies, trainers, axes)``.
+``main`` accepts an overridable ``n_episodes`` (default 5000) and returns
+``(dependencies, trainers, axes)``.
 
 python -m run.ch4.runner_trainers_cliff
 """

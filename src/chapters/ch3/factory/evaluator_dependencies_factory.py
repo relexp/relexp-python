@@ -1,18 +1,8 @@
 """Assembles a full ``EvaluatorDependencies`` for chapter 3's runner.
 
-Java reference: chapters.ch3.factory.EvaluatorDependenciesFactory
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch3\\factory\\EvaluatorDependenciesFactory.java)
-
-CRITICAL BEHAVIOR TO PRESERVE (ch3-analysis.md sections 6/10): Java
-hard-codes ``LEARNING_RATE = Pair.create(0.01, 0.01)`` -- start EQUALS
-end -- so the resulting ``LogarithmicDecay`` degenerates to a CONSTANT
-0.01 learning rate across the whole run, despite wrapping a class that
-supports real decay. This is intentional book behavior and must not be
-"fixed" to actually decay. ``DISCOUNT_FACTOR = 1.0`` (undiscounted).
-
-Wires in ``StartStateSupplierGridRandomSplitting`` (the random supplier),
-NOT ``StartStateSupplierGridMostLeftSplitting`` -- see
-start_state_suppliers.py's docstring.
+Uses a learning-rate start equal to its end (0.01), so the schedule is
+effectively constant. Discount factor is 1.0 (undiscounted), and start
+states are sampled uniformly at random.
 """
 from __future__ import annotations
 

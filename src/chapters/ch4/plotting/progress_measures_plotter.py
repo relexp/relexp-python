@@ -1,26 +1,7 @@
 """Smoothed RETURN / TD-error training-progress curves.
 
-Java reference: core.plotting_rl.progress_plotting.PlotterProgressMeasures,
-ErrorBandData
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\plotting_rl\\progress_plotting\\
- PlotterProgressMeasures.java, ErrorBandData.java)
-
-Java windows the raw per-episode trajectory into ``N_WINDOWS=10`` points
-via a moving average, then plots each windowed point with an error band
-(the moving-average filter applied twice: once to get the smoothed
-y-values, once to the |smoothed - raw| deltas to get an error band width).
-The exact XChart error-band smoothing implementation is a chapter-
-converter judgment call to simplify (ch4-analysis.md section 8) --
-translated here as a straightforward rolling-window mean +/- std band in
-Matplotlib, which preserves the same OBSERVABLE contract and educational
-meaning (a smoothed learning-progress curve with a visible spread band)
-without porting XChart/``MovingAverage``/``ErrorBandCreator`` machinery
-that has no Python equivalent.
-
-Preserves: x-axis = "Episode", y-axis = the measure's description string
-(``ProgressMeasureEnum.description``), and raises (``ValueError``,
-mirroring Java's ``Preconditions.checkArgument(!recorder.isEmpty(), ...)``)
-if the recorder has no data to plot.
+Windows the raw per-episode trajectory into a rolling mean with a
++/- std error band. Raises ValueError if the recorder has no data.
 """
 from __future__ import annotations
 

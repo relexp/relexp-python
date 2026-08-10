@@ -1,27 +1,8 @@
 """Builds one ``ProgressMeasures`` from a single episode's experiences.
 
-Java reference: core.plotting_rl.progress_plotting.ProgressMeasuresExtractorGrid
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\plotting_rl\\progress_plotting\\ProgressMeasuresExtractorGrid.java)
-
-    for e in experiences:
-        valueSa = agent.read(e.state, e.action)
-        valueBestAction = agent.readValue(e.state)
-        valueTarget = agent.calculateValueTarget(e)
-        td = abs(valueTarget - valueSa)
-        tdBestAction = abs(valueTarget - valueBestAction)
-    tdError = average(td list)
-    tdBestAction = average(tdBestAction list)
-    sumRewards, nSteps = EpisodeGridInfo.of(experiences)
-
-Per ch4-analysis.md section 4, this directly determines the "TD error"
-curve plotted by every ch4 runner -- training-time infrastructure, not
-cosmetic plotting, so it must be translated exactly. ``td`` compares the
-target against ``agent.read(state, action)`` (the state-ACTION value
-actually being updated) while ``td_best_action`` compares against
-``agent.read_value(state)`` (the state's BEST-action value) -- two
-different, easily-swapped quantities. An empty experience list raises
-(Java: ``ListUtil.findAverage(...).orElseThrow()``), matching Python's
-``statistics.mean`` raising on an empty sequence.
+Determines the "TD error" curve plotted by every ch4 runner. ``td``
+compares the target against the state-action value being updated, while
+``td_best_action`` compares against the state's best-action value.
 """
 from __future__ import annotations
 

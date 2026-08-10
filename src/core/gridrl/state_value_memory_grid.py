@@ -1,23 +1,7 @@
 """Tabular dict-backed state -> value memory for a grid environment.
 
-Java reference: core.gridrl.StateValueMemoryGrid
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\StateValueMemoryGrid.java)
-
-    read(s)      -> mapValue.getOrDefault(s, defaultStateValue)
-    write(s, v)  -> mapValue.put(s, v)
-    fit(s, valueTar, learningRate):
-        valOld = read(s)
-        err = valueTar - valOld
-        write(s, valOld + learningRate * err)
-        return err
-
-``fit`` returns the PRE-update TD error (``valueTar - valOld``, computed
-before ``write`` is called) -- this is what
-``PolicyEvaluatorSplittingPath.evaluate`` (and later chapters' trainers)
-rely on for the actual learning-rule error, as distinct from chapter 3's
-own diagnostic ``errorList``, which separately re-reads the memory after
-``fit`` to log a *post*-update residual (a chapter-level quirk, not part
-of this class).
+``fit`` returns the pre-update TD error (``value_tar - val_old``),
+computed before the memory is written.
 """
 from __future__ import annotations
 

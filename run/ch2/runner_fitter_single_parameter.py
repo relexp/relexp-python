@@ -1,10 +1,5 @@
 """Fits a single scalar memory cell toward a fixed target for several
 learning rates, and plots the convergence curves.
-
-Java reference: run.ch2.RunnerFitterSingleParameter
-(C:\\JavaCode\\relexp-java\\src\\run\\java\\ch2\\RunnerFitterSingleParameter.java)
-
-python -m run.ch2.runner_fitter_single_parameter
 """
 from __future__ import annotations
 

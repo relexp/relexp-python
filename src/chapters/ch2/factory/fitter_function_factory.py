@@ -1,8 +1,4 @@
-"""Builds a FitterFunctionOutput over a bounded, bucketed range.
-
-Java reference: chapters.ch2.factory.FitterFunctionFactory
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch2\\factory\\FitterFunctionFactory.java)
-"""
+"""Builds a FitterFunctionOutput over a bounded, bucketed range."""
 from __future__ import annotations
 
 from src.chapters.ch2.domain.fitting.fitting_parameters import FittingParameters

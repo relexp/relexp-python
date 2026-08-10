@@ -1,16 +1,7 @@
 """Query informer for the Cliff Walk grid.
 
-Java reference: chapters.ch4.implem.cliff_walk.core.InformerCliff
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\cliff_walk\\core\\InformerCliff.java)
-
-Implements ``core.gridrl.InformerGridParamsI`` (which supplies
-``is_terminal``/``validate_state_and_action``/``validate_terminal_state``
-as concrete default methods). ``is_wall`` is always ``False`` -- Cliff has
-no walls, off-grid moves simply clip to bounds (ch4-analysis.md section
-6). ``environment_name`` returns the literal ``"Cliff"`` rather than
-importing ``EnvironmentCliff.NAME`` to avoid a module-load cycle between
-``core.environment_cliff`` and ``core.informer_cliff`` (same pattern as
-chapter 3's ``InformerSplitting``).
+Implements ``core.gridrl.InformerGridParamsI``. ``is_wall`` is always
+``False`` since Cliff has no walls; off-grid moves simply clip to bounds.
 """
 from __future__ import annotations
 

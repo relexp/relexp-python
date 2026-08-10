@@ -1,27 +1,8 @@
 """Assembles the Cliff Walk runner's dependencies (Q-Learning vs. Sarsa).
 
-Java reference: chapters.ch4.implem.cliff_walk.factory.CliffRunnerFactory
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\cliff_walk\\factory\\
- CliffRunnerFactory.java)
-
-Both variants share one base ``TrainerGridDependencies`` (book-scale
-Sutton-style agent parameters, ``produce_many_episodes()`` trainer
-parameters, the ``StartStateSupplierCliffXis0RandomY`` supplier actually
-wired into the runner); the Sarsa variant is built via
-``dataclasses.replace(base_dep, agent=...)`` -- Python's idiomatic
-equivalent of Java's ``@With`` wither (``baseDep.withAgent(...)``), which
-only swaps the ``agent`` field and leaves ``lr_and_prob_rand_decay``/
-``counters``/``trainer_parameters`` shared with the Q-Learning variant
-(harmless here, since only ``agent`` differs between the two).
-
-``produce_dependencies`` accepts an overridable ``n_episodes`` (applied to
-the trainer parameters BEFORE ``TrainerGridDependencies.of(...)`` builds
-the derived learning-rate/prob-random decay schedules, so the schedule's
-``time_end`` stays consistent with the actual episode count used) --
-following ch3's ``evaluator_dependencies_factory.produce(n_fits)``
-precedent, this keeps ``run/ch4/runner_trainers_cliff.py`` testable at
-small scale while defaulting to the same book-scale value Java hard-codes
-(``TrainerParametersFactoryCliff.produceManyEpisodes()`` = 5000).
+Both variants share one base ``TrainerGridDependencies``; the Sarsa variant
+is built via ``dataclasses.replace(base_dep, agent=...)``, swapping only
+the agent. ``produce_dependencies`` accepts an overridable ``n_episodes``.
 """
 from __future__ import annotations
 

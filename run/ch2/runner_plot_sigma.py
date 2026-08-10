@@ -1,12 +1,7 @@
 """Reference plot of the raw (unfitted) sigmoid function.
 
-Java reference: run.ch2.RunnerPlotSigma
-(C:\\JavaCode\\relexp-java\\src\\run\\java\\ch2\\RunnerPlotSigma.java)
-
-No fitting/memory involved -- a baseline to visually compare against the
-tabular/fitted approximation produced by runner_sigmoid_function_fitter.
-
-python -m run.ch2.runner_plot_sigma
+A baseline to visually compare against the tabular/fitted approximation
+produced by ``runner_sigmoid_function_fitter``.
 """
 from __future__ import annotations
 

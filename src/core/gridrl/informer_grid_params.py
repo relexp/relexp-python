@@ -1,23 +1,7 @@
 """Abstract query interface describing a grid environment's static layout.
 
-Java reference: core.gridrl.InformerGridParamsI
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\InformerGridParamsI.java)
-
-Java is an interface with several abstract query methods plus three
-default methods that carry real, reusable logic (``isTerminal``,
-``validateStateAndAction``, ``validateTerminalState``). Because those
-defaults are shared verbatim by every concrete informer (chapter 3's
-``InformerSplitting``, and future chapters 4-7's informers), this is
-translated as an ``abc.ABC`` with concrete (non-abstract) methods for the
-three default behaviors -- a bare ``typing.Protocol`` cannot supply
-shared implementation to structurally-conforming subclasses, and
-reimplementing the logic per chapter would duplicate shared core
-behavior (CLAUDE.md: "Do not create chapter-local copies of shared core
-functionality").
-
-Java's ``Preconditions.checkArgument`` failures are translated as
-``ValueError``, consistent with the rest of this codebase (see
-tests/chapters/ch2/test_function_fitter.py).
+Combines abstract query methods with concrete shared logic (e.g.
+``is_terminal``, state/action validation) reused by every concrete informer.
 """
 from __future__ import annotations
 

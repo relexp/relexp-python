@@ -1,15 +1,7 @@
 """A recorder that accumulates one ``ProgressMeasures`` per episode.
 
-Java reference: core.plotting_rl.progress_plotting.RecorderProgressMeasures
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\plotting_rl\\progress_plotting\\RecorderProgressMeasures.java)
-
-Wraps ``List<ProgressMeasures> measuresList``: ``empty()``, ``add(pm)``,
-``clear()``, ``is_empty()``, ``trajectory(measure) -> list[float]``
-(looks up a per-measure extractor function from a fixed dict, raising for
-an unknown measure). This is the object both chapter-4 trainers append to
-per episode (``recorder.add(dependencies.get_progress_measures())``), and
-that the runners plot ``RETURN``/``TD_ERROR`` trajectories from
-(ch4-analysis.md section 8).
+Both chapter-4 trainers append to this per episode; ``trajectory(measure)``
+extracts a per-measure list of floats for plotting.
 """
 from __future__ import annotations
 

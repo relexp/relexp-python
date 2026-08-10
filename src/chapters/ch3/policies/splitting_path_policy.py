@@ -1,21 +1,9 @@
 """Fixed (non-learned) policies for the chapter-3 splitting-path grid.
 
-Java reference: chapters.ch3.policies.SplittingPathPolicyI,
-SplittingPathPolicyOptimal, SplittingPathPolicyRandom
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch3\\policies\\SplittingPathPolicyI.java,
- .../SplittingPathPolicyOptimal.java, .../SplittingPathPolicyRandom.java)
-
-``SplittingPathPolicyI`` is a one-method interface
-(``chooseAction(StateGrid) -> ActionGrid``) -- translated as a
-``typing.Protocol`` (no default logic to share).
-
-* ``SplittingPathPolicyOptimal`` -- East everywhere except North at the
-  split state (leads to the (5,2) reward-1 goal).
-* ``SplittingPathPolicyRandom`` -- East everywhere except at the split
-  state, where it picks North or South with 50/50 probability (a coin
-  flip against a uniform draw in [0, 1), via stdlib ``random.random()``
-  -- unseeded, matching Java's unseeded ``Math.random()``-based
-  ``RandUtil.randomNumberBetweenZeroAndOne()``).
+``SplittingPathPolicyOptimal`` goes East everywhere except North at the
+split state (toward the reward-1 goal). ``SplittingPathPolicyRandom``
+goes East everywhere except at the split state, where it flips an
+unseeded 50/50 coin between North and South.
 """
 from __future__ import annotations
 

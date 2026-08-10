@@ -1,13 +1,4 @@
-"""The result of taking one step in a grid environment.
-
-Java reference: core.gridrl.StepReturnGrid
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\StepReturnGrid.java)
-
-Java is a ``@Builder record(StateGrid sNext, boolean isFail, boolean
-isTerminal, double reward)`` with three named factories. Translated as a
-frozen dataclass with the same three factories, since environments build
-these values directly rather than via a builder.
-"""
+"""The result of taking one step in a grid environment."""
 from __future__ import annotations
 
 from dataclasses import dataclass

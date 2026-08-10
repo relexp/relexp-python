@@ -1,18 +1,7 @@
 """Builds the concrete 6x3 "splitting path" grid layout for chapter 3.
 
-Java reference: chapters.ch3.factory.EnvironmentParametersSplittingFactory
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch3\\factory\\EnvironmentParametersSplittingFactory.java)
-
-Grid layout preserved exactly (see ch3-analysis.md section 6):
-* 6 columns x 3 rows (x in [0,5], y in [0,2]).
-* Valid actions restricted to {N, E, S} -- West is commented out in Java
-  ("not possible").
-* Walls: all of row y=2 for x in [0,1]; all of row y=1 for x in [3,5];
-  all of row y=0 for x in [0,1].
-* Split state: (2,1).
-* Goal (terminal, non-fail) states: (5,2) reward 1.0, (5,0) reward 0.0.
-* No fail states.
-* Move reward 0.0 everywhere.
+6 columns x 3 rows, actions restricted to {N, E, S}, a split state at
+(2,1), and two goal states with rewards 1.0 and 0.0. No fail states.
 """
 from __future__ import annotations
 

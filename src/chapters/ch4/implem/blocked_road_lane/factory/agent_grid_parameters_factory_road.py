@@ -1,9 +1,4 @@
-"""Factory for Blocked Road Lane agent parameters.
-
-Java reference: chapters.ch4.implem.blocked_road_lane.factory.AgentGridParametersFactoryRoad
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\blocked_road_lane\\factory\\
- AgentGridParametersFactoryRoad.java)
-"""
+"""Factory for Blocked Road Lane agent parameters."""
 from __future__ import annotations
 
 import dataclasses

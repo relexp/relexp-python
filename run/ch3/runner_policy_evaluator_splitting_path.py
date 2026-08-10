@@ -1,20 +1,6 @@
 """End-to-end example: evaluate a fixed policy on the splitting-path grid
 with a decaying (here, degenerate-constant) learning rate, and plot the
 resulting learned state values as a text-annotated heat map.
-
-Java reference: run.ch3.RunnerPolicyEvaluatorSplittingPath
-(C:\\JavaCode\\relexp-java\\src\\run\\java\\ch3\\RunnerPolicyEvaluatorSplittingPath.java)
-
-Java hard-codes both ``NOF_FITS = 1_000`` and the policy choice as a
-static field (``static Policy polChosen = Policy.OPTIMAL; // change if
-desired``) rather than any kind of argument. Per ch3-test-notes.md
-("Runner coverage" -- a required translation decision, not optional),
-``main`` accepts ``n_fits``/``policy``/``show`` as overridable keyword
-parameters (defaulting to the same book-scale/Java-hard-coded values) so
-this runner is testable at small scale, and returns ``(dependencies,
-ax)`` rather than only producing side effects.
-
-python -m run.ch3.runner_policy_evaluator_splitting_path
 """
 from __future__ import annotations
 

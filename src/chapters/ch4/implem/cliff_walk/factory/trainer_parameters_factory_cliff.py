@@ -1,12 +1,4 @@
-"""Factory for Cliff Walk trainer parameters.
-
-Java reference: chapters.ch4.implem.cliff_walk.factory.TrainerParametersFactoryCliff
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\cliff_walk\\factory\\
- TrainerParametersFactoryCliff.java)
-
-Java's ``@With`` wither chain is translated as ``dataclasses.replace(...)``
-per this codebase's established convention.
-"""
+"""Factory for Cliff Walk trainer parameters (episode-count presets)."""
 from __future__ import annotations
 
 import dataclasses

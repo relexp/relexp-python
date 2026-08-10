@@ -1,26 +1,8 @@
 """Sarsa agent for grid environments (on-policy one-step TD control).
 
-Java reference: chapters.ch4.domain.agent.AgentSarsaGrid
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\domain\\agent\\AgentSarsaGrid.java)
-
-    calculateValueTarget(e):
-        Preconditions.checkArgument(e.actionNext().isPresent(), "Action next is not present")
-        qNext = memory.read(e.stateNext(), e.actionNext().orElseThrow())
-        return ValueCalculator.calculateTargetValue(
-            e.isTransitionToTerminal(), e.reward(), qNext, agentParameters.discountFactor())
-
-The defining Sarsa trait (ch4-analysis.md section 6): ON-POLICY --
-bootstraps off ``Q(s', a_next)`` where ``a_next`` is the action ACTUALLY
-chosen for the next step (carried on the experience, built via
-``ExperienceGrid.of_sarsa``), not the max over next-state actions.
-
-The "action_next must be present" precondition fires UNCONDITIONALLY,
-before the terminal/non-terminal branch -- i.e. even a TERMINAL
-experience (whose target would have discarded ``q_next`` anyway) still
-requires ``action_next``, or it raises ``ValueError`` (translating Java's
-``Preconditions.checkArgument``). Building a Sarsa experience via
-``ExperienceGrid.of_sars`` (missing ``action_next``) instead of
-``of_sarsa`` is a translation bug, not a valid variant.
+Bootstraps off ``Q(s', a_next)`` where ``a_next`` is the action actually
+chosen for the next step, not the max over next-state actions. Requires
+``action_next`` to be present on every experience, even terminal ones.
 """
 from __future__ import annotations
 

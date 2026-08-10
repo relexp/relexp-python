@@ -1,12 +1,7 @@
 """Factory for Treasure Hunt trainer parameters.
 
-Java reference: chapters.ch4.implem.treasure.factory.FactoryTrainerParametersTreasure
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\treasure\\factory\\
- FactoryTrainerParametersTreasure.java)
-
-The "little"/"much" exploration variants differ only in
-``prob_random_action_start_and_end`` (0.1->0.01 vs. 0.99->0.01) -- both
-share the same 100,000-episode, book-scale ``n_episodes``.
+The "little"/"much" exploration variants differ only in their
+prob_random_action schedule; both use the same episode count.
 """
 from __future__ import annotations
 

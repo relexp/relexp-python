@@ -1,8 +1,4 @@
-"""Thin factory for ``StateValueMemoryPlotter``.
-
-Java reference: chapters.ch3.factory.StateValueMemoryPlotterFactory
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch3\\factory\\StateValueMemoryPlotterFactory.java)
-"""
+"""Thin factory for ``StateValueMemoryPlotter``."""
 from __future__ import annotations
 
 from src.chapters.ch3.implem.environment_parameters_splitting import (

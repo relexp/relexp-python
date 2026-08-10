@@ -1,12 +1,4 @@
-"""A pair of independent step/episode counters, capped per training run.
-
-Java reference: core.learninggadgets.StepAndEpisCounter
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\learninggadgets\\StepAndEpisCounter.java)
-
-    of(trainerParameters) = of(
-        Counter.ofMaxCount(trainerParameters.nStepsMax()),
-        Counter.ofMaxCount(trainerParameters.nEpisodes()))
-"""
+"""A pair of independent step/episode counters, capped per training run."""
 from __future__ import annotations
 
 from dataclasses import dataclass

@@ -1,9 +1,5 @@
 """Factory for the book-scale Cliff Walk grid layout.
 
-Java reference: chapters.ch4.implem.cliff_walk.factory.FactoryEnvironmentParametersCliff
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\cliff_walk\\factory\\
- FactoryEnvironmentParametersCliff.java)
-
 11x4 grid (x in [0,10], y in [0,3]); fail states (the "cliff") along
 row y=0 for x in [1,9]; single goal (terminal, non-fail) at (10,0).
 """

@@ -1,14 +1,5 @@
 """Summarizes one episode's accumulated experiences.
 
-Java reference: core.gridrl.EpisodeGridInfo
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\EpisodeGridInfo.java)
-
-    of(experiences)
-    nExperiences() = experiences.size()
-    rewards()      = experiences.stream().map(Experience::reward).toList()
-    sumRewards()   = ListUtil.sumList(rewards())
-    nSteps()       = experiences.size()   // same as nExperiences()
-
 A tiny helper used internally by ``ProgressMeasuresExtractorGrid`` to
 build one ``ProgressMeasures`` from an episode's experience buffer.
 """

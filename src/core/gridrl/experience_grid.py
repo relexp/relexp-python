@@ -1,19 +1,8 @@
 """A single experience (transition) in a grid environment.
 
-Java reference: core.gridrl.ExperienceGrid
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\core\\gridrl\\ExperienceGrid.java)
-
-Java is a ``record(state, action, stepReturn, Optional<ActionGrid>
-actionNext)`` with ``ofSars``/``ofSarsa`` factories and several derived
-accessors delegating to ``stepReturn``. Python translates
-``Optional<ActionGrid>`` as ``action_next: Optional[ActionGrid] = None``
-(ch4-analysis.md section 4).
-
 ``of_sars`` (no next action) is used by Q-Learning's episode loop;
-``of_sarsa`` (next action present) is used by Sarsa's -- building a Sarsa
-experience via ``of_sars`` instead of ``of_sarsa`` would silently drop the
-on-policy target action and is a translation bug, not a valid variant
-(ch4-analysis.md section 6).
+``of_sarsa`` (next action present) is used by Sarsa's, for its
+on-policy target.
 """
 from __future__ import annotations
 

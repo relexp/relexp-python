@@ -1,17 +1,8 @@
 """The Treasure Hunt grid environment.
 
-Java reference: chapters.ch4.implem.treasure.core.EnvironmentTreasure
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch4\\implem\\treasure\\core\\
- EnvironmentTreasure.java)
-
-Unlike Cliff/Road, Treasure's environment WALL-BLOCKS: if the post-action,
-post-clip candidate cell is a wall, the agent stays at its ORIGINAL state
-``s`` (not the clipped candidate) -- ch4-analysis.md section 6. Reward =
-terminal reward (if terminal, else 0) plus the unconditional, every-step
-move reward (same shape as Cliff, unlike Road's conditional move reward).
-This environment is reused directly by chapters 6/7, so it is written as
-clean, chapter-generic code, not something a later translator needs to
-patch around (ch4-analysis.md section 5).
+Unlike Cliff/Road, moving into a wall keeps the agent at its original
+state. Reward combines the terminal reward with an unconditional
+per-step move penalty.
 """
 from __future__ import annotations
 

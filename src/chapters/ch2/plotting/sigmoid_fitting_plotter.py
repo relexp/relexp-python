@@ -1,18 +1,4 @@
-"""Generic single-line XY plotting, used for the sigmoid vs. fitted comparison.
-
-Java references (inline chart-building, no dedicated class):
-* run.ch2.RunnerSigmoidFunctionFitter
-* run.ch2.RunnerPlotSigma
-(C:\\JavaCode\\relexp-java\\src\\run\\java\\ch2\\RunnerSigmoidFunctionFitter.java,
- .../RunnerPlotSigma.java)
-
-Both Java runners build a one-off XChart XY chart inline. This module
-consolidates that into a small, reusable, testable Matplotlib plotting
-function (per CLAUDE.md's "prefer plotting functions that return figure or
-axes objects"), used both for the true sigmoid (RunnerPlotSigma) and the
-tabular/fitted approximation (RunnerSigmoidFunctionFitter) so the two can be
-overlaid on the same Axes for comparison.
-"""
+"""Generic single-line XY plotting, used for the sigmoid vs. fitted comparison."""
 from __future__ import annotations
 
 import matplotlib.axes

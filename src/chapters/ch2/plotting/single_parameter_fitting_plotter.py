@@ -1,19 +1,4 @@
-"""Plots convergence of a fitted scalar value, one line per learning rate.
-
-Java references:
-* chapters.ch2.plotting.SingleParameterFittingPlotter
-* chapters.ch2.factory.ManyLinesChartCreatorFactory (x-label "Iteration",
-  y-label "w")
-(C:\\JavaCode\\relexp-java\\src\\main\\java\\chapters\\ch2\\plotting\\SingleParameterFittingPlotter.java,
- .../factory/ManyLinesChartCreatorFactory.java)
-
-Java builds the chart via an XChart ``ManyLinesChartCreator``/
-``SwingWrapper`` and saves a PNG under a ``.properties``-configured path.
-This translation drops the XChart-specific chart-building/config plumbing
-(per CLAUDE.md's "translate what the plot represents, not the API") and
-exposes a single Matplotlib plotting function that returns the ``Axes`` it
-drew on, so it's directly testable.
-"""
+"""Plots convergence of a fitted scalar value, one line per learning rate."""
 from __future__ import annotations
 
 import matplotlib.axes
