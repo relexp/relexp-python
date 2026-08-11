@@ -2,14 +2,6 @@
 dice game under ``PolicyDice``, producing two per-action heat maps and a
 smoothed fitting-error line chart.
 
-The shipped configuration (``prob_random_action=1.0``) makes the policy
-effectively fully random rather than epsilon-greedy -- see
-ch5-conversion-notes.md. Java's runner saves both heat maps to chapter
-9's picture folder (``ConfigFactory.pathPicsConfig().ch9()``), almost
-certainly a copy-paste bug; this Python runner has no per-chapter
-save-path config to inherit that bug into, so it simply returns the
-``Axes`` objects for the caller to display/save under chapter 5.
-
 Run via: python -m run.ch5.runner_policy_evaluation_dice
 """
 from __future__ import annotations
