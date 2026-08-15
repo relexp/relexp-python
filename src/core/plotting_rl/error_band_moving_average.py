@@ -25,18 +25,27 @@ def plot_error_band_moving_average(
         n_windows: int = 10,
         ax: matplotlib.axes.Axes | None = None,
         color: str = "black",
+        filter: bool = True,
 ) -> matplotlib.axes.Axes:
+    """``filter=False`` plots the raw ``y_data`` directly with a zero-width
+    band (``n_windows`` is accepted but has no effect), matching the Java
+    ``ErrorBandPlotterBandit``/``Cannon``'s ``ofNoFiltering`` variant."""
     if not y_data:
         raise ValueError("No data to plot")
 
     if ax is None:
         _, ax = plt.subplots()
 
-    length_window = max(1, len(y_data) // n_windows)
-    y_filtered = _filter(y_data, length_window)
-    err_data = [abs(f - y) for f, y in zip(y_filtered, y_data)]
-    err_filtered = _filter(err_data, length_window)
     x_data = list(range(len(y_data)))
+
+    if not filter:
+        y_filtered = list(y_data)
+        err_filtered = [0.0] * len(y_data)
+    else:
+        length_window = max(1, len(y_data) // n_windows)
+        y_filtered = _filter(y_data, length_window)
+        err_data = [abs(f - y) for f, y in zip(y_filtered, y_data)]
+        err_filtered = _filter(err_data, length_window)
 
     ax.plot(x_data, y_filtered, color=color)
     ax.fill_between(
