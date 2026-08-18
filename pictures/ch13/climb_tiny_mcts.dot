@@ -1,0 +1,8 @@
+digraph MCTS {
+node [shape=ellipse];
+Nroot [label="(root)\n<0|0.0>"];
+Nroot -> N1_0[penwidth=3];
+N1_0 [label="(1_0|ActionJumper.UP)\n<0|0.0>"];
+Nroot -> N1_1[penwidth=1];
+N1_1 [label="(1_1|ActionJumper.N)\n<0|0.0>"];
+}

@@ -1,0 +1,22 @@
+digraph MCTS {
+node [shape=ellipse];
+Nroot [label="(root)\n<50000|5.5>"];
+Nroot -> N38912[penwidth=3];
+N38912 [label="(38912|ActionLane.NEG)\n<48447|5.8>"];
+N38912 -> N88500[penwidth=1];
+N88500 [label="(88500|ActionLane.ZERO)\n<53|-2.9>"];
+N38912 -> N76683[penwidth=1];
+N76683 [label="(76683|ActionLane.POS)\n<43|-3.2>"];
+N38912 -> N10938[penwidth=3];
+N10938 [label="(10938|ActionLane.NEG)\n<48350|6.8>"];
+Nroot -> N88683[penwidth=1];
+N88683 [label="(88683|ActionLane.ZERO)\n<1215|-1.9>"];
+N88683 -> N10889[penwidth=1];
+N10889 [label="(10889|ActionLane.POS)\n<635|-1.4>"];
+N88683 -> N27036[penwidth=1];
+N27036 [label="(27036|ActionLane.ZERO)\n<430|-1.6>"];
+N88683 -> N64059[penwidth=1];
+N64059 [label="(64059|ActionLane.NEG)\n<149|-2.5>"];
+Nroot -> N73205[penwidth=1];
+N73205 [label="(73205|ActionLane.POS)\n<338|-2.6>"];
+}

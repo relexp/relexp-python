@@ -1,0 +1,28 @@
+digraph MCTS {
+node [shape=ellipse];
+Nroot [label="(root)\n<100|-0.4>"];
+Nroot -> N311[penwidth=1];
+N311 [label="(311|ActionJumper.UP)\n<6|-6.7>"];
+N311 -> N560[penwidth=1];
+N560 [label="(560|ActionJumper.N)\n<2|-10.0>"];
+N311 -> N955[penwidth=1];
+N955 [label="(955|ActionJumper.UP)\n<3|-5.3>"];
+N955 -> N411[penwidth=1];
+N411 [label="(411|ActionJumper.UP)\n<1|1.0>"];
+N955 -> N880[penwidth=1];
+N880 [label="(880|ActionJumper.N)\n<1|-10.0>"];
+Nroot -> N117[penwidth=3];
+N117 [label="(117|ActionJumper.N)\n<94|0.0>"];
+N117 -> N262[penwidth=3];
+N262 [label="(262|ActionJumper.UP)\n<47|0.0>"];
+N262 -> N382[penwidth=3];
+N382 [label="(382|ActionJumper.N)\n<23|0.0>"];
+N262 -> N873[penwidth=1];
+N873 [label="(873|ActionJumper.UP)\n<23|0.0>"];
+N117 -> N123[penwidth=1];
+N123 [label="(123|ActionJumper.N)\n<46|0.0>"];
+N123 -> N674[penwidth=1];
+N674 [label="(674|ActionJumper.UP)\n<23|0.0>"];
+N123 -> N267[penwidth=1];
+N267 [label="(267|ActionJumper.N)\n<22|0.0>"];
+}

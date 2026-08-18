@@ -1,6 +1,7 @@
 """Small numeric helpers shared across chapters: ``sigmoid`` (the logistic
-function), ``clip`` (clamp a value to ``[min, max]``), and ``discounted_sum``
-(a 0-indexed discounted dot product used to build n-step returns).
+function), ``clip`` (clamp a value to ``[min, max]``), ``discounted_sum``
+(a 0-indexed discounted dot product used to build n-step returns), and
+``is_equal_doubles`` (absolute-tolerance equality).
 """
 from __future__ import annotations
 
@@ -27,3 +28,13 @@ def discounted_sum(values: Sequence[float], gamma: float) -> float:
     return pre-multiplied by an external discount step.
     """
     return sum(value * gamma**i for i, value in enumerate(values))
+
+
+def is_equal_doubles(a: float, b: float, delta: float) -> bool:
+    """Absolute-tolerance equality: ``abs(a - b) < delta`` (strict).
+
+    A difference exactly equal to ``delta`` is NOT considered equal. This is
+    a plain absolute-delta check, not ``math.isclose``'s relative-tolerance
+    default.
+    """
+    return abs(a - b) < delta
