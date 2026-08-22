@@ -11,7 +11,7 @@ from src.chapters.ch2.domain.fitting.fitting_parameters import FittingParameters
 from src.chapters.ch2.domain.parameter_fitting.learning_rate_fitting_results import (
     LearningRateFittingResults,
 )
-from src.chapters.ch2.impl.parameter_fitting.fitter_single_parameter import FitterSingleParameter
+from src.chapters.ch2.implem.parameter_fitting.fitter_single_parameter import FitterSingleParameter
 from src.core.gadget.training.train_data import TrainData
 
 OUTPUT_TARGET = 1.0

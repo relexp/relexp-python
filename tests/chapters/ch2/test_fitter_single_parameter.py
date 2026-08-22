@@ -11,7 +11,7 @@ correctly delegates to MemoryFitterOutput's delta rule.
 import pytest
 
 from src.chapters.ch2.factory.fitting_parameters_factory import produce_default
-from src.chapters.ch2.impl.parameter_fitting.fitter_single_parameter import FitterSingleParameter
+from src.chapters.ch2.implem.parameter_fitting.fitter_single_parameter import FitterSingleParameter
 from src.core.gadget.training.train_data import TrainData
 
 TOL = 1e-3

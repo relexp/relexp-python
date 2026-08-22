@@ -71,8 +71,7 @@ class RbfNetwork:
 
     def fit(self, data: TrainData, n_fits: int) -> None:
         self._loss_sum = 0.0
-        for i in range(n_fits):
-            print(i + 1, "of", n_fits)
+        for _ in range(n_fits):
             self._fit(data)
 
     def fit_from_errors(self, data: TrainDataErr, n_fits: int) -> None:

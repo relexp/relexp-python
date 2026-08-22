@@ -2,7 +2,7 @@
 name = "relexp-python"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["matplotlib"]
+dependencies = ["matplotlib", "numpy"]
 
 [dependency-groups]
 dev = ["pytest"]

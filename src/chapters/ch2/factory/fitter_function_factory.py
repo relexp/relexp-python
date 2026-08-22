@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from src.chapters.ch2.domain.fitting.fitting_parameters import FittingParameters
 from src.chapters.ch2.domain.fitting.memory_fitter import MemoryFitterOutput
-from src.chapters.ch2.impl.function_fitting.fitter_function_output import FitterFunctionOutput
+from src.chapters.ch2.implem.function_fitting.fitter_function_output import FitterFunctionOutput
 from src.core.gadget.math.bucket_finder import BucketFinder
 
 
